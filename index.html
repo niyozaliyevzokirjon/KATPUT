@@ -19,7 +19,7 @@ nav button.on{color:var(--o);font-weight:600}
 .ov{position:absolute;inset:0 0 58px 0;background:var(--c);z-index:10;overflow-y:auto;padding:16px;transform:scale(.96);opacity:0;pointer-events:none;transition:.22s}
 .ov.on{transform:none;opacity:1;pointer-events:auto}
 #shop{z-index:12}
-#drawer{position:absolute;top:0;bottom:58px;left:0;width:78%;max-width:300px;background:var(--c);z-index:30;transform:translateX(-100%);transition:.25s;padding:16px;overflow-y:auto}
+#drawer{position:absolute;top:0;bottom:58px;left:0;width:40%;min-width:150px;background:var(--c);z-index:30;transform:translateX(-100%);transition:.25s;padding:12px 10px;overflow-y:auto;font-size:14px}
 #drawer.on{transform:none}
 #scrim{position:absolute;inset:0;background:#0006;z-index:25;display:none}
 #scrim.on{display:block}
@@ -30,17 +30,30 @@ nav button.on{color:var(--o);font-weight:600}
 input,select{width:100%;padding:11px;border:1px solid #0003;border-radius:10px;margin:5px 0;font:inherit;background:#fff}
 .btn{display:inline-block;padding:11px 16px;border:0;border-radius:10px;background:var(--o);color:#fff;font:inherit;font-weight:600;text-decoration:none;margin:4px 4px 4px 0}
 .btn.g{background:var(--g)}.btn.l{background:#0001;color:var(--t)}
-.cat{padding:12px;border-radius:10px;margin:3px 0}.cat.on{background:var(--g);color:#fff}
+.cat{padding:10px 8px;border-radius:10px;margin:3px 0}#drawer h3{font-size:14px}.cat.on{background:var(--g);color:#fff}
 h2{color:var(--g);margin:6px 0 8px}h3{color:var(--g);margin:16px 0 4px;font-size:15px}
 .sm{color:var(--m);font-size:13px}
 .pin{width:26px;height:26px;background:var(--o);border:3px solid #fff;border-radius:50% 50% 50% 0;transform:rotate(-45deg);box-shadow:0 2px 5px #0005}
 #toast{position:absolute;bottom:72px;left:50%;transform:translateX(-50%);background:#222;color:#fff;padding:10px 16px;border-radius:20px;z-index:99;opacity:0;transition:.2s;pointer-events:none;max-width:90%;text-align:center}
 #toast.on{opacity:1}
-#splash{position:absolute;inset:0;background:#0b0b0b;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity .5s;color:#d4af37;animation:fi 1s}
-@keyframes fi{from{opacity:0}to{opacity:1}}
+#zsp{position:fixed;inset:0;z-index:99999;background:#0d0d12;display:flex;align-items:center;justify-content:center;transition:opacity .35s}
+#zsp.out{opacity:0;pointer-events:none}
+#zsp .zw{display:flex;flex-direction:column;align-items:center;animation:zpw .7s ease-in 3s forwards}
+#zsp svg{overflow:visible}
+#zsp .zh{fill:none;stroke:#d9bd7a;stroke-width:1.5;stroke-linecap:round;stroke-dasharray:92;stroke-dashoffset:92;animation:zph 1.3s cubic-bezier(.6,0,.2,1) forwards}
+#zsp .zz{fill:#f3ead8;opacity:0;transform-box:fill-box;transform-origin:center;animation:zpz .8s ease-out .85s forwards}
+#zsp .zs{transform:translateX(-30px);animation:zps .9s ease-in-out 1.35s forwards}
+#zsp .zt{margin-top:20px;width:91px;height:auto}
+#zsp .zq{margin-top:16px;color:#d9bd7a;font:500 10.5px/1 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;letter-spacing:.24em;text-transform:uppercase;white-space:nowrap;opacity:0;animation:zpl .55s ease-out 1.95s forwards}
+#zsp .zl{fill:#d9bd7a;opacity:0;transform-box:fill-box;animation:zpl .5s ease-out forwards}
+#zsp .zl:nth-child(1){animation-delay:1.45s}#zsp .zl:nth-child(2){animation-delay:1.53s}#zsp .zl:nth-child(3){animation-delay:1.61s}#zsp .zl:nth-child(4){animation-delay:1.69s}#zsp .zl:nth-child(5){animation-delay:1.77s}
+@keyframes zph{to{stroke-dashoffset:0}}
+@keyframes zpz{0%{opacity:0;transform:scale(.88)}100%{opacity:1;transform:scale(1)}}
+@keyframes zps{0%{transform:translateX(-30px)}100%{transform:translateX(100px)}}
+@keyframes zpl{0%{opacity:0;transform:translateY(8px)}100%{opacity:1;transform:translateY(0)}}
+@keyframes zpw{to{opacity:0;transform:scale(1.06)}}
 </style></head><body>
-<div id="splash"><svg width="110" height="110" viewBox="0 0 100 100"><polygon points="50,4 92,27 92,73 50,96 8,73 8,27" fill="none" stroke="#d4af37" stroke-width="3"/><text x="50" y="66" text-anchor="middle" font-family="Georgia,serif" font-size="46" fill="#d4af37">Z</text></svg>
-<div style="letter-spacing:.4em;margin-top:14px;font-size:15px">ZOKKI</div><div style="font-size:12px;opacity:.7;margin-top:6px">Affordable convenience</div></div>
+<div id="zsp" role="img" aria-label="Zokki, Affordable convenience"><div class="zw"><svg width="130" height="130" viewBox="0 0 64 64"><defs><clipPath id="zpc"><polygon points="32,3 58,18 58,46 32,61 6,46 6,18"/></clipPath></defs><path class="zh" d="M32 3 L58 18 L58 46 L32 61"/><path class="zh" d="M32 3 L6 18 L6 46 L32 61"/><path class="zz" d="M22.24 43Q21.96 43 21.96 42.47Q21.96 41.94 22.21 41.66L36.8 22.79Q36.86 22.72 36.86 22.6Q36.86 22.48 36.55 22.48H27.08Q25.78 22.48 24.97 23.37Q24.69 23.67 24.56 24.05Q24.42 24.43 24.25 25.35Q24.07 26.27 24 26.34Q23.94 26.41 23.71 26.41Q23.49 26.41 23.43 26.32L23.66 21.53Q23.66 21 24.02 21H40.96Q41.21 21 41.21 21.5Q41.21 22 41.01 22.3L26.98 40.44Q26.94 40.52 26.8 40.71Q26.67 40.89 26.67 41.02Q26.67 41.44 27.39 41.44H38.39Q39.14 41.44 39.9 40.81Q40.67 40.18 41 39.11Q41.34 38.05 41.46 36.56Q41.51 36.32 41.78 36.32Q42.04 36.32 42.04 36.51V37.24L41.71 42.08Q41.7 42.25 41.7 42.41Q41.7 43 41.26 43Z"/><g clip-path="url(#zpc)"><g class="zs"><rect x="0" y="-4" width="9" height="72" fill="#ffffff" opacity=".22" transform="skewX(-20)"/></g></g></svg><svg class="zt" viewBox="0 0 72.59 9.8"><path class="zl" d="M0.66 9.8V9.3L7.64 0.37L7.71 0.64H0.74V0H8.4V0.5L1.42 9.43L1.35 9.16H8.55V9.8Z"/><path class="zl" d="M21.91 9.87Q20.82 9.87 19.88 9.5Q18.95 9.12 18.26 8.45Q17.57 7.77 17.19 6.87Q16.81 5.97 16.81 4.9Q16.81 3.83 17.19 2.93Q17.57 2.03 18.26 1.35Q18.95 0.68 19.88 0.3Q20.81 -0.07 21.91 -0.07Q23.01 -0.07 23.94 0.3Q24.86 0.67 25.55 1.35Q26.24 2.02 26.62 2.92Q27.01 3.83 27.01 4.9Q27.01 5.97 26.62 6.88Q26.24 7.78 25.55 8.45Q24.86 9.13 23.94 9.5Q23.01 9.87 21.91 9.87ZM21.91 9.22Q22.84 9.22 23.64 8.89Q24.44 8.57 25.03 7.98Q25.62 7.4 25.95 6.61Q26.28 5.83 26.28 4.9Q26.28 3.97 25.95 3.19Q25.63 2.4 25.03 1.82Q24.44 1.23 23.64 0.91Q22.84 0.58 21.91 0.58Q20.98 0.58 20.18 0.91Q19.38 1.23 18.78 1.82Q18.19 2.4 17.86 3.19Q17.53 3.97 17.53 4.9Q17.53 5.83 17.86 6.61Q18.19 7.39 18.78 7.98Q19.38 8.57 20.18 8.89Q20.98 9.22 21.91 9.22Z"/><path class="zl" d="M37.1 7.32 37.08 6.42 43.32 0H44.18L39.82 4.53L39.41 4.96ZM36.48 9.8V0H37.2V9.8ZM43.61 9.8 39.2 4.76 39.69 4.24 44.48 9.8Z"/><path class="zl" d="M53.95 7.32 53.92 6.42 60.16 0H61.02L56.66 4.53L56.25 4.96ZM53.33 9.8V0H54.04V9.8ZM60.45 9.8 56.04 4.76 56.54 4.24 61.32 9.8Z"/><path class="zl" d="M70.17 9.8V0H70.89V9.8Z"/></svg><div class="zq">Affordable convenience</div></div></div><script>(function(){var e=document.getElementById("zsp");if(!e)return;var d=false;function k(){if(d)return;d=true;e.classList.add("out");setTimeout(function(){if(e.parentNode)e.parentNode.removeChild(e)},400)}try{if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches){e.parentNode.removeChild(e);return}}catch(x){}e.addEventListener("click",k);setTimeout(k,3700)})()</script>
 
 <div id="map"></div>
 <div class="top"><button class="fab" onclick="drawer(1)" aria-label="Kataloglar">&#9776;</button><button class="cap" onclick="show('srch')">Mahsulot yoki do'kon qidirish</button></div>
@@ -60,10 +73,8 @@ const $=id=>document.getElementById(id);
 const e=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const money=n=>Number(n).toLocaleString('ru-RU')+" so'm";
 let shops=[],cats=[],markers=[],catF=null,user=null,myShop=null,ml=null,mg=null;
-const map=L.map('map',{zoomControl:false}).setView([40.357,71.284],14);
+const map=L.map('map',{zoomControl:false}).setView([40.326658,71.323379],16);
 L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; OpenStreetMap'}).addTo(map);
-setTimeout(()=>{$('splash').style.opacity=0;setTimeout(()=>$('splash').remove(),500)},2800);
-$('splash').onclick=()=>{$('splash').remove()};
 
 function toast(t){const x=$('toast');x.textContent=t;x.classList.add('on');setTimeout(()=>x.classList.remove('on'),2800)}
 function show(n){
@@ -87,7 +98,7 @@ async function loadData(){
 }
 function renderDrawer(){
   const grp=(k,t)=>`<h3>${t}</h3>`+cats.filter(c=>c.kind==k).map(c=>`<div class="cat ${catF==c.id?'on':''}" onclick="setCat(${c.id})">${e(c.name)}</div>`).join('');
-  $('drawer').innerHTML=`<img src="logo.png" width="70" style="border-radius:14px"><div class="cat ${catF?'':'on'}" style="margin-top:10px" onclick="setCat(null)">Hammasi</div>`+grp('shop',"Do'konlar")+grp('service','Xizmatlar');
+  $('drawer').innerHTML=`<img src="logo.png" width="56" style="border-radius:12px"><div class="cat ${catF?'':'on'}" style="margin-top:10px" onclick="setCat(null)">Hammasi</div>`+grp('shop',"Do'konlar")+grp('service','Xizmatlar');
 }
 function setCat(id){catF=id;renderDrawer();drawMarkers();drawer(0);show('map')}
 function drawMarkers(){
