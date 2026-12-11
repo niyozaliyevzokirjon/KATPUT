@@ -52,6 +52,16 @@ h2{color:var(--g);margin:6px 0 8px}h3{color:var(--g);margin:16px 0 4px;font-size
 @keyframes zps{0%{transform:translateX(-30px)}100%{transform:translateX(100px)}}
 @keyframes zpl{0%{opacity:0;transform:translateY(8px)}100%{opacity:1;transform:translateY(0)}}
 @keyframes zpw{to{opacity:0;transform:scale(1.06)}}
+#loc{position:absolute;left:12px;bottom:72px;z-index:6}
+#tbtn{display:none;position:absolute;left:50%;transform:translateX(-50%);bottom:72px;z-index:6;padding:14px 26px;font-size:16px;box-shadow:0 2px 10px #0004}
+.tx #tbtn{display:block}.tx .top{display:none}.ord #tbtn{display:none!important}
+#ts{display:none;position:absolute;left:12px;right:12px;bottom:72px;z-index:7;background:#fff;border-radius:14px;padding:14px;box-shadow:0 2px 12px #0004}
+#tm{display:none;position:absolute;inset:0;z-index:50;background:#0006;align-items:flex-end}
+#tm.on{display:flex}
+#tm>div{background:var(--c);width:100%;padding:18px;border-radius:18px 18px 0 0}
+.ph9{display:flex;align-items:center;background:#fff;border:1px solid #0003;border-radius:10px;margin:8px 0;padding:0 12px}
+.ph9 span{font-weight:600;margin-right:6px}.ph9 input{border:0;margin:0;padding:12px 0;flex:1;min-width:0}
+.btn:disabled{opacity:.4}
 </style></head><body>
 <div id="zsp" role="img" aria-label="Zokki, Affordable convenience"><div class="zw"><svg width="130" height="130" viewBox="0 0 64 64"><defs><clipPath id="zpc"><polygon points="32,3 58,18 58,46 32,61 6,46 6,18"/></clipPath></defs><path class="zh" d="M32 3 L58 18 L58 46 L32 61"/><path class="zh" d="M32 3 L6 18 L6 46 L32 61"/><path class="zz" d="M22.24 43Q21.96 43 21.96 42.47Q21.96 41.94 22.21 41.66L36.8 22.79Q36.86 22.72 36.86 22.6Q36.86 22.48 36.55 22.48H27.08Q25.78 22.48 24.97 23.37Q24.69 23.67 24.56 24.05Q24.42 24.43 24.25 25.35Q24.07 26.27 24 26.34Q23.94 26.41 23.71 26.41Q23.49 26.41 23.43 26.32L23.66 21.53Q23.66 21 24.02 21H40.96Q41.21 21 41.21 21.5Q41.21 22 41.01 22.3L26.98 40.44Q26.94 40.52 26.8 40.71Q26.67 40.89 26.67 41.02Q26.67 41.44 27.39 41.44H38.39Q39.14 41.44 39.9 40.81Q40.67 40.18 41 39.11Q41.34 38.05 41.46 36.56Q41.51 36.32 41.78 36.32Q42.04 36.32 42.04 36.51V37.24L41.71 42.08Q41.7 42.25 41.7 42.41Q41.7 43 41.26 43Z"/><g clip-path="url(#zpc)"><g class="zs"><rect x="0" y="-4" width="9" height="72" fill="#ffffff" opacity=".22" transform="skewX(-20)"/></g></g></svg><svg class="zt" viewBox="0 0 72.59 9.8"><path class="zl" d="M0.66 9.8V9.3L7.64 0.37L7.71 0.64H0.74V0H8.4V0.5L1.42 9.43L1.35 9.16H8.55V9.8Z"/><path class="zl" d="M21.91 9.87Q20.82 9.87 19.88 9.5Q18.95 9.12 18.26 8.45Q17.57 7.77 17.19 6.87Q16.81 5.97 16.81 4.9Q16.81 3.83 17.19 2.93Q17.57 2.03 18.26 1.35Q18.95 0.68 19.88 0.3Q20.81 -0.07 21.91 -0.07Q23.01 -0.07 23.94 0.3Q24.86 0.67 25.55 1.35Q26.24 2.02 26.62 2.92Q27.01 3.83 27.01 4.9Q27.01 5.97 26.62 6.88Q26.24 7.78 25.55 8.45Q24.86 9.13 23.94 9.5Q23.01 9.87 21.91 9.87ZM21.91 9.22Q22.84 9.22 23.64 8.89Q24.44 8.57 25.03 7.98Q25.62 7.4 25.95 6.61Q26.28 5.83 26.28 4.9Q26.28 3.97 25.95 3.19Q25.63 2.4 25.03 1.82Q24.44 1.23 23.64 0.91Q22.84 0.58 21.91 0.58Q20.98 0.58 20.18 0.91Q19.38 1.23 18.78 1.82Q18.19 2.4 17.86 3.19Q17.53 3.97 17.53 4.9Q17.53 5.83 17.86 6.61Q18.19 7.39 18.78 7.98Q19.38 8.57 20.18 8.89Q20.98 9.22 21.91 9.22Z"/><path class="zl" d="M37.1 7.32 37.08 6.42 43.32 0H44.18L39.82 4.53L39.41 4.96ZM36.48 9.8V0H37.2V9.8ZM43.61 9.8 39.2 4.76 39.69 4.24 44.48 9.8Z"/><path class="zl" d="M53.95 7.32 53.92 6.42 60.16 0H61.02L56.66 4.53L56.25 4.96ZM53.33 9.8V0H54.04V9.8ZM60.45 9.8 56.04 4.76 56.54 4.24 61.32 9.8Z"/><path class="zl" d="M70.17 9.8V0H70.89V9.8Z"/></svg><div class="zq">Affordable convenience</div></div></div><script>(function(){var e=document.getElementById("zsp");if(!e)return;var d=false;function k(){if(d)return;d=true;e.classList.add("out");setTimeout(function(){if(e.parentNode)e.parentNode.removeChild(e)},400)}try{if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches){e.parentNode.removeChild(e);return}}catch(x){}e.addEventListener("click",k);setTimeout(k,3700)})()</script>
 
@@ -62,8 +72,12 @@ h2{color:var(--g);margin:6px 0 8px}h3{color:var(--g);margin:16px 0 4px;font-size
 <div id="srch" class="ov"></div>
 <div id="cab" class="ov"></div>
 <div id="shop" class="ov"></div>
-<nav><button data-s="map" class="on" onclick="show('map')">Xarita</button><button data-s="srch" onclick="show('srch')">Qidiruv</button><button data-s="cab" onclick="show('cab')">Kabinet</button></nav>
+<nav><button data-s="map" class="on" onclick="show('map')">Xarita</button><button data-s="srch" onclick="show('srch')">Qidiruv</button><button data-s="taxi" onclick="show('taxi')">Taksi</button><button data-s="cab" onclick="show('cab')">Kabinet</button></nav>
 <div id="toast"></div>
+<button id="loc" class="fab" onclick="locate()" aria-label="Mening joyim"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg></button>
+<button id="tbtn" class="btn" onclick="tmOpen()">Taksi chaqirish</button>
+<div id="ts"></div>
+<div id="tm"></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
@@ -78,7 +92,7 @@ L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribu
 
 function toast(t){const x=$('toast');x.textContent=t;x.classList.add('on');setTimeout(()=>x.classList.remove('on'),2800)}
 function show(n){
-  $('shop').classList.remove('on');drawer(0);
+  $('shop').classList.remove('on');drawer(0);document.body.classList.toggle('tx',n=='taxi');markers.forEach(m=>n=='taxi'?m.remove():m.addTo(map));mode=n;if(n=='taxi')txPoll();else clearTimeout(pollT);
   ['srch','cab'].forEach(x=>$(x).classList.toggle('on',x==n));
   document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.s==n));
   if(n=='srch')renderSrch();if(n=='cab')renderCab();
@@ -88,7 +102,7 @@ let sx=0,sy=0;
 document.addEventListener('touchstart',t=>{sx=t.touches[0].clientX;sy=t.touches[0].clientY},{passive:true});
 document.addEventListener('touchend',t=>{const dx=t.changedTouches[0].clientX-sx,dy=t.changedTouches[0].clientY-sy;
   if(Math.abs(dy)>60)return;
-  if(sx<24&&dx>60&&!$('srch').classList.contains('on')&&!$('cab').classList.contains('on'))drawer(1);
+  if(sx<24&&dx>60&&!$('srch').classList.contains('on')&&!$('cab').classList.contains('on')&&!document.body.classList.contains('tx'))drawer(1);
   else if(dx<-60&&$('drawer').classList.contains('on'))drawer(0)},{passive:true});
 
 async function loadData(){
@@ -104,7 +118,7 @@ function setCat(id){catF=id;renderDrawer();drawMarkers();drawer(0);show('map')}
 function drawMarkers(){
   markers.forEach(m=>m.remove());
   const ic=L.divIcon({html:'<div class="pin"></div>',className:'',iconSize:[26,26],iconAnchor:[13,26]});
-  markers=shops.filter(s=>(!catF||s.category_id==catF)&&s.lat!=null).map(s=>L.marker([s.lat,s.lng],{icon:ic}).addTo(map).on('click',()=>openShop(s.id)));
+  markers=shops.filter(s=>(!catF||s.category_id==catF)&&s.lat!=null).map(s=>L.marker([s.lat,s.lng],{icon:ic}).addTo(map).on('click',()=>openShop(s.id)));if(mode=='taxi')markers.forEach(m=>m.remove());
 }
 function shopCard(s){return `<div class="card" onclick="openShop('${s.id}')">${s.photo_url?`<img src="${e(s.photo_url)}" alt="">`:'<div class="ph"></div>'}<div><b>${e(s.name)}</b><div class="sm">${e(s.categories?.name||'')}${s.hours?' · '+e(s.hours):''}</div></div></div>`}
 
@@ -147,6 +161,7 @@ async function renderCab(){
   <input id="em" type="email" placeholder="Email"><input id="pw" type="password" placeholder="Parol (kamida 6 belgi)"><input id="cd" placeholder="Sotuvchi kodi (ixtiyoriy)">
   <button class="btn" onclick="auth(0)">Kirish</button><button class="btn g" onclick="auth(1)">Ro'yxatdan o'tish</button>`;return}
   const role=(await sb.from('profiles').select('role').eq('id',user.id).maybeSingle()).data?.role||'buyer';
+  if(role=='driver'){c.innerHTML=`<h2>Haydovchi kabineti</h2><p class="sm">${e(user.email)}</p><p style="margin:10px 0">Siz haydovchi sifatida kirdingiz. Buyurtmalar oynasi tez orada qo'shiladi.</p><button class="btn l" onclick="out()">Chiqish</button>`;return}
   if(role!='seller'){c.innerHTML=`<h2>Kabinet</h2><p class="sm">${e(user.email)}</p><p style="margin:10px 0">Sotuvchi bo'lish uchun kodingizni kiriting.</p><input id="cd" placeholder="Sotuvchi kodi"><button class="btn g" onclick="redeem()">Tasdiqlash</button><button class="btn l" onclick="out()">Chiqish</button>`;return}
   myShop=(await sb.from('shops').select('*').eq('owner_id',user.id).maybeSingle()).data;
   ml=myShop?.lat??null;mg=myShop?.lng??null;
@@ -206,5 +221,24 @@ async function addProd(){
 async function togStock(id,v){await sb.from('products').update({in_stock:v}).eq('id',id);renderCab()}
 async function delProd(id){if(!confirm('Mahsulot o\'chirilsinmi?'))return;await sb.from('products').delete().eq('id',id);renderCab()}
 async function editPrice(id){const n=prompt('Yangi narx (so\'m)');if(n===null||n===''||isNaN(+n))return;await sb.from('products').update({price:+n}).eq('id',id);renderCab()}
+let mode='map',me=null,pollT=null;
+function tk(){try{let t=localStorage.getItem('kt');if(!t){t=crypto.randomUUID();localStorage.setItem('kt',t)}return t}catch(x){return window._kt||(window._kt=crypto.randomUUID())}}
+function locate(cb,eb){navigator.geolocation.getCurrentPosition(p=>{const ll=[p.coords.latitude,p.coords.longitude];if(me)me.remove();
+  me=L.layerGroup([L.circle(ll,{radius:p.coords.accuracy,color:'#1a73e8',weight:1,fillOpacity:.1}),L.circleMarker(ll,{radius:8,color:'#fff',weight:3,fillColor:'#1a73e8',fillOpacity:1})]).addTo(map);
+  map.setView(ll,17);if(cb)cb(ll)},()=>{toast('Joylashuvga ruxsat bering');if(eb)eb()},{enableHighAccuracy:true,timeout:15000})}
+function tmOpen(){$('tm').innerHTML=`<div><h2>Taksi chaqirish</h2><p class="sm">Haydovchi siz bilan bog'lanishi uchun telefon raqamingizni kiriting.</p>
+<div class="ph9"><span>+998</span><input id="tp" type="tel" inputmode="numeric" maxlength="9" placeholder="90 123 45 67" oninput="this.value=this.value.replace(/\\D/g,'');$('ob').disabled=this.value.length!=9"></div>
+<button id="ob" class="btn" disabled onclick="order()">Buyurtma berish</button><button class="btn l" onclick="$('tm').classList.remove('on')">Bekor qilish</button></div>`;$('tm').classList.add('on')}
+function order(){const ph='+998'+$('tp').value;$('ob').disabled=true;
+  locate(async ll=>{const {error}=await sb.rpc('create_taxi_order',{p_token:tk(),p_phone:ph,p_lat:ll[0],p_lng:ll[1]});
+    if(error){toast(error.message);$('ob').disabled=false;return}
+    $('tm').classList.remove('on');txPoll()},()=>{$('ob').disabled=false})}
+async function txPoll(){clearTimeout(pollT);if(mode!='taxi')return;
+  const {data}=await sb.rpc('taxi_status',{p_token:tk()}),o=data&&data[0],b=$('ts'),was=document.body.classList.contains('ord');
+  if(!o||!['new','accepted'].includes(o.status)){b.style.display='none';document.body.classList.remove('ord');if(was&&o&&o.status=='expired')toast('Haydovchi topilmadi. Qayta urinib ko\'ring');return}
+  document.body.classList.add('ord');b.style.display='block';
+  b.innerHTML=(o.status=='new'?'<b>Haydovchi qidirilmoqda...</b><p class="sm">Buyurtmangiz haydovchilarga yuborildi.</p>':`<b>Haydovchi qabul qildi</b><p>${e(o.driver_name||'')} ${e(o.driver_car||'')}</p>${o.driver_phone?`<a class="btn g" href="tel:${e(o.driver_phone)}">Qo'ng'iroq qilish</a>`:''}`)+'<button class="btn l" onclick="cancelOrd()">Buyurtmani bekor qilish</button>';
+  pollT=setTimeout(txPoll,5000)}
+async function cancelOrd(){await sb.rpc('cancel_taxi_order',{p_token:tk()});txPoll()}
 loadData();
 </script></body></html>
