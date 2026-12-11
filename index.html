@@ -92,7 +92,7 @@ L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribu
 
 function toast(t){const x=$('toast');x.textContent=t;x.classList.add('on');setTimeout(()=>x.classList.remove('on'),2800)}
 function show(n){
-  $('shop').classList.remove('on');drawer(0);document.body.classList.toggle('tx',n=='taxi');markers.forEach(m=>n=='taxi'?m.remove():m.addTo(map));mode=n;if(n=='taxi')txPoll();else clearTimeout(pollT);
+  $('shop').classList.remove('on');drawer(0);document.body.classList.toggle('tx',n=='taxi');markers.forEach(m=>n=='taxi'?m.remove():m.addTo(map));mode=n;if(n!='cab')clearTimeout(drvT);if(n=='taxi')txPoll();else clearTimeout(pollT);
   ['srch','cab'].forEach(x=>$(x).classList.toggle('on',x==n));
   document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.s==n));
   if(n=='srch')renderSrch();if(n=='cab')renderCab();
@@ -154,14 +154,17 @@ async function up(f){const b=await shrink(f),p=user.id+'/'+Date.now()+'.jpg';
   const {error}=await sb.storage.from('photos').upload(p,b,{contentType:'image/jpeg'});if(error)throw error;
   return sb.storage.from('photos').getPublicUrl(p).data.publicUrl}
 
-async function renderCab(){
+async function renderCab(){isAdm=false;await renderCab0();if(isAdm)adminBox()}
+async function renderCab0(){
   const c=$('cab');
   user=(await sb.auth.getSession()).data.session?.user||null;
   if(!user){c.innerHTML=`<img src="logo.png" width="90" style="border-radius:16px"><h2>Sotuvchi kabineti</h2><p class="sm">Xaridorlar kirmasdan ko'radi. Sotuvchi bo'lish uchun ro'yxatdan o'ting va kodingizni kiriting.</p>
   <input id="em" type="email" placeholder="Email"><input id="pw" type="password" placeholder="Parol (kamida 6 belgi)"><input id="cd" placeholder="Sotuvchi kodi (ixtiyoriy)">
   <button class="btn" onclick="auth(0)">Kirish</button><button class="btn g" onclick="auth(1)">Ro'yxatdan o'tish</button>`;return}
-  const role=(await sb.from('profiles').select('role').eq('id',user.id).maybeSingle()).data?.role||'buyer';
-  if(role=='driver'){c.innerHTML=`<h2>Haydovchi kabineti</h2><p class="sm">${e(user.email)}</p><p style="margin:10px 0">Siz haydovchi sifatida kirdingiz. Buyurtmalar oynasi tez orada qo'shiladi.</p><button class="btn l" onclick="out()">Chiqish</button>`;return}
+  let r=await sb.from('profiles').select('role,is_admin,driver_name,driver_phone,driver_car').eq('id',user.id).maybeSingle();
+  if(r.error)r=await sb.from('profiles').select('role').eq('id',user.id).maybeSingle();
+  const pf=r.data||{},role=pf.role||'buyer';isAdm=!!pf.is_admin;
+  if(role=='driver'){renderDrv(c,pf);return}
   if(role!='seller'){c.innerHTML=`<h2>Kabinet</h2><p class="sm">${e(user.email)}</p><p style="margin:10px 0">Sotuvchi bo'lish uchun kodingizni kiriting.</p><input id="cd" placeholder="Sotuvchi kodi"><button class="btn g" onclick="redeem()">Tasdiqlash</button><button class="btn l" onclick="out()">Chiqish</button>`;return}
   myShop=(await sb.from('shops').select('*').eq('owner_id',user.id).maybeSingle()).data;
   ml=myShop?.lat??null;mg=myShop?.lng??null;
@@ -240,5 +243,30 @@ async function txPoll(){clearTimeout(pollT);if(mode!='taxi')return;
   b.innerHTML=(o.status=='new'?'<b>Haydovchi qidirilmoqda...</b><p class="sm">Buyurtmangiz haydovchilarga yuborildi.</p>':`<b>Haydovchi qabul qildi</b><p>${e(o.driver_name||'')} ${e(o.driver_car||'')}</p>${o.driver_phone?`<a class="btn g" href="tel:${e(o.driver_phone)}">Qo'ng'iroq qilish</a>`:''}`)+'<button class="btn l" onclick="cancelOrd()">Buyurtmani bekor qilish</button>';
   pollT=setTimeout(txPoll,5000)}
 async function cancelOrd(){await sb.rpc('cancel_taxi_order',{p_token:tk()});txPoll()}
+let isAdm=false,drvT=null,drvOn=false,seen=new Set(),skipped=new Set(),actx=null;
+function beep(){try{const c=actx||(actx=new(window.AudioContext||window.webkitAudioContext)());const o=c.createOscillator();o.connect(c.destination);o.frequency.value=880;o.start();setTimeout(()=>o.stop(),300)}catch(x){}}
+function adminBox(){const d=document.createElement('div');d.innerHTML=`<h3 style="margin-top:28px">Kod yaratish (admin)</h3><select id="ak"><option value="seller">Sotuvchi</option><option value="driver">Taksi</option></select><button class="btn g" onclick="genCode()">Yaratish</button><div id="ar"></div><div id="al"></div>`;$('cab').appendChild(d);listCodes()}
+async function genCode(){const {data,error}=await sb.rpc('create_invite_code',{p_kind:$('ak').value});if(error)return toast(error.message);
+  $('ar').innerHTML=`<div class="card"><b style="font-size:26px;letter-spacing:.1em">${e(data)}</b><button class="btn l" onclick="cp('${e(data)}')">Nusxalash</button></div>`;listCodes()}
+function cp(t){navigator.clipboard.writeText(t).then(()=>toast('Nusxalandi'),()=>toast(t))}
+async function listCodes(){const {data}=await sb.rpc('list_invite_codes');$('al').innerHTML='<p class="sm">Ishlatilmagan kodlar:</p>'+((data||[]).map(x=>`<div class="sm">${e(x.code)} · ${x.kind=='seller'?'Sotuvchi':'Taksi'}</div>`).join('')||'<p class="sm">Yo\'q</p>')}
+function renderDrv(c,pf){c.innerHTML=`<h2>Haydovchi kabineti</h2><p class="sm">${e(user.email)}</p>
+<input id="dn" placeholder="Ismingiz" value="${e(pf.driver_name)}"><input id="dp" type="tel" placeholder="Telefon (+998...)" value="${e(pf.driver_phone)}"><input id="dc" placeholder="Mashina (Nexia, oq, 01A123BC)" value="${e(pf.driver_car)}">
+<button class="btn g" onclick="saveDrv()">Saqlash</button>
+<h3>Buyurtmalar</h3><button id="dt" class="btn${drvOn?'':' l'}" onclick="togDrv()">${drvOn?'Ishdaman':'Dam olyapman'}</button><div id="dl"></div><button class="btn l" style="margin-top:20px" onclick="out()">Chiqish</button>`;drvPoll()}
+async function saveDrv(){const {error}=await sb.rpc('set_driver_info',{p_name:$('dn').value.trim(),p_phone:$('dp').value.trim(),p_car:$('dc').value.trim()});toast(error?error.message:'Saqlandi')}
+function togDrv(){drvOn=!drvOn;if(drvOn)beep();const b=$('dt');b.textContent=drvOn?'Ishdaman':'Dam olyapman';b.className='btn'+(drvOn?'':' l');drvPoll()}
+const gm=(la,ln)=>`https://www.google.com/maps?q=${la},${ln}`;
+async function drvPoll(){clearTimeout(drvT);const dl=$('dl');if(!dl||!$('cab').classList.contains('on'))return;
+  const mine=(await sb.rpc('taxi_my_orders')).data||[];
+  let h=mine.map(o=>`<div class="card" style="flex-wrap:wrap"><div><b>Qabul qilingan</b><div class="sm"><a href="${gm(o.lat,o.lng)}" target="_blank" rel="noopener">Joyni xaritada ochish</a></div></div><a class="btn" href="tel:${e(o.phone)}">${e(o.phone)}</a><button class="btn l" onclick="doneOrd('${o.id}')">Yakunlash</button></div>`).join('');
+  if(drvOn){const nw=((await sb.rpc('taxi_new_orders')).data||[]).filter(o=>!skipped.has(o.id));
+    if(nw.some(o=>!seen.has(o.id))){beep();navigator.vibrate&&navigator.vibrate(300)}nw.forEach(o=>seen.add(o.id));
+    h+=nw.map(o=>`<div class="card" style="flex-wrap:wrap"><div><b>Yangi buyurtma</b><div class="sm">${Math.max(0,Math.round((Date.now()-new Date(o.created_at))/60000))} daqiqa oldin · <a href="${gm(o.lat,o.lng)}" target="_blank" rel="noopener">Joyni ko'rish</a></div></div><button class="btn" onclick="accOrd('${o.id}')">Qabul qilish</button><button class="btn l" onclick="skipOrd('${o.id}')">O'tkazib yuborish</button></div>`).join('')||'<p class="sm">Yangi buyurtma yo\'q. Kutilmoqda...</p>'}
+  else h+='<p class="sm">Buyurtma olish uchun "Ishdaman" ni yoqing.</p>';
+  dl.innerHTML=h;drvT=setTimeout(drvPoll,5000)}
+async function accOrd(id){const {error}=await sb.rpc('accept_taxi_order',{p_id:id});if(error)toast(error.message);drvPoll()}
+function skipOrd(id){skipped.add(id);drvPoll()}
+async function doneOrd(id){await sb.rpc('complete_taxi_order',{p_id:id});drvPoll()}
 loadData();
 </script></body></html>
