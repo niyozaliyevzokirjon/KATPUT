@@ -63,6 +63,7 @@ h2{color:var(--g);margin:6px 0 8px}h3{color:var(--g);margin:16px 0 4px;font-size
 .ph9 span{font-weight:600;margin-right:6px}.ph9 input{border:0;margin:0;padding:12px 0;flex:1;min-width:0}
 .btn:disabled{opacity:.4}
 .pwb{position:relative}.pwb input{padding-right:48px}.eye{position:absolute;right:4px;top:9px;width:40px;height:40px;border:0;background:none;color:var(--m)}
+#stab{display:none;position:absolute;left:0;right:0;bottom:58px;height:50px;background:#fff;border-top:1px solid #0001;z-index:11}#stab button{flex:1;border:0;background:none;font:inherit;font-size:12px;color:var(--m);border-top:3px solid transparent}#stab button.on{color:var(--g);font-weight:700;border-top-color:var(--g)}#cab.sl{padding-bottom:72px}
 </style></head><body>
 <div id="zsp" role="img" aria-label="Zokki, Affordable convenience"><div class="zw"><svg width="130" height="130" viewBox="0 0 64 64"><defs><clipPath id="zpc"><polygon points="32,3 58,18 58,46 32,61 6,46 6,18"/></clipPath></defs><path class="zh" d="M32 3 L58 18 L58 46 L32 61"/><path class="zh" d="M32 3 L6 18 L6 46 L32 61"/><path class="zz" d="M22.24 43Q21.96 43 21.96 42.47Q21.96 41.94 22.21 41.66L36.8 22.79Q36.86 22.72 36.86 22.6Q36.86 22.48 36.55 22.48H27.08Q25.78 22.48 24.97 23.37Q24.69 23.67 24.56 24.05Q24.42 24.43 24.25 25.35Q24.07 26.27 24 26.34Q23.94 26.41 23.71 26.41Q23.49 26.41 23.43 26.32L23.66 21.53Q23.66 21 24.02 21H40.96Q41.21 21 41.21 21.5Q41.21 22 41.01 22.3L26.98 40.44Q26.94 40.52 26.8 40.71Q26.67 40.89 26.67 41.02Q26.67 41.44 27.39 41.44H38.39Q39.14 41.44 39.9 40.81Q40.67 40.18 41 39.11Q41.34 38.05 41.46 36.56Q41.51 36.32 41.78 36.32Q42.04 36.32 42.04 36.51V37.24L41.71 42.08Q41.7 42.25 41.7 42.41Q41.7 43 41.26 43Z"/><g clip-path="url(#zpc)"><g class="zs"><rect x="0" y="-4" width="9" height="72" fill="#ffffff" opacity=".22" transform="skewX(-20)"/></g></g></svg><svg class="zt" viewBox="0 0 72.59 9.8"><path class="zl" d="M0.66 9.8V9.3L7.64 0.37L7.71 0.64H0.74V0H8.4V0.5L1.42 9.43L1.35 9.16H8.55V9.8Z"/><path class="zl" d="M21.91 9.87Q20.82 9.87 19.88 9.5Q18.95 9.12 18.26 8.45Q17.57 7.77 17.19 6.87Q16.81 5.97 16.81 4.9Q16.81 3.83 17.19 2.93Q17.57 2.03 18.26 1.35Q18.95 0.68 19.88 0.3Q20.81 -0.07 21.91 -0.07Q23.01 -0.07 23.94 0.3Q24.86 0.67 25.55 1.35Q26.24 2.02 26.62 2.92Q27.01 3.83 27.01 4.9Q27.01 5.97 26.62 6.88Q26.24 7.78 25.55 8.45Q24.86 9.13 23.94 9.5Q23.01 9.87 21.91 9.87ZM21.91 9.22Q22.84 9.22 23.64 8.89Q24.44 8.57 25.03 7.98Q25.62 7.4 25.95 6.61Q26.28 5.83 26.28 4.9Q26.28 3.97 25.95 3.19Q25.63 2.4 25.03 1.82Q24.44 1.23 23.64 0.91Q22.84 0.58 21.91 0.58Q20.98 0.58 20.18 0.91Q19.38 1.23 18.78 1.82Q18.19 2.4 17.86 3.19Q17.53 3.97 17.53 4.9Q17.53 5.83 17.86 6.61Q18.19 7.39 18.78 7.98Q19.38 8.57 20.18 8.89Q20.98 9.22 21.91 9.22Z"/><path class="zl" d="M37.1 7.32 37.08 6.42 43.32 0H44.18L39.82 4.53L39.41 4.96ZM36.48 9.8V0H37.2V9.8ZM43.61 9.8 39.2 4.76 39.69 4.24 44.48 9.8Z"/><path class="zl" d="M53.95 7.32 53.92 6.42 60.16 0H61.02L56.66 4.53L56.25 4.96ZM53.33 9.8V0H54.04V9.8ZM60.45 9.8 56.04 4.76 56.54 4.24 61.32 9.8Z"/><path class="zl" d="M70.17 9.8V0H70.89V9.8Z"/></svg><div class="zq">Affordable convenience</div></div></div><script>(function(){var e=document.getElementById("zsp");if(!e)return;var d=false;function k(){if(d)return;d=true;e.classList.add("out");setTimeout(function(){if(e.parentNode)e.parentNode.removeChild(e)},400)}try{if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches){e.parentNode.removeChild(e);return}}catch(x){}e.addEventListener("click",k);setTimeout(k,3700)})()</script>
 
@@ -79,6 +80,7 @@ h2{color:var(--g);margin:6px 0 8px}h3{color:var(--g);margin:16px 0 4px;font-size
 <button id="tbtn" class="btn" onclick="tmOpen()">Taksi chaqirish</button>
 <div id="ts"></div>
 <div id="tm"></div>
+<div id="stab"></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
@@ -93,7 +95,7 @@ L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribu
 
 function toast(t){const x=$('toast');x.textContent=t;x.classList.add('on');setTimeout(()=>x.classList.remove('on'),2800)}
 function show(n){
-  $('shop').classList.remove('on');drawer(0);document.body.classList.toggle('tx',n=='taxi');markers.forEach(m=>n=='taxi'?m.remove():m.addTo(map));mode=n;if(n!='cab')clearTimeout(drvT);if(n=='taxi')txPoll();else clearTimeout(pollT);
+  $('shop').classList.remove('on');drawer(0);document.body.classList.toggle('tx',n=='taxi');markers.forEach(m=>n=='taxi'?m.remove():m.addTo(map));mode=n;$('stab').style.display=(n=='cab'&&isSel)?'flex':'none';if(n!='cab')clearTimeout(drvT);if(n=='taxi')txPoll();else clearTimeout(pollT);
   ['srch','cab'].forEach(x=>$(x).classList.toggle('on',x==n));
   document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.s==n));
   if(n=='srch')renderSrch();if(n=='cab')renderCab();
@@ -137,7 +139,7 @@ function doSearch(){clearTimeout(tm);tm=setTimeout(async()=>{
 },250)}
 
 async function openShop(id){
-  const s=shops.find(x=>x.id==id);if(!s)return;
+  const s=shops.find(x=>x.id==id);if(!s)return;track(s,'view');
   const o=$('shop');o.innerHTML='<p class="sm">Yuklanmoqda...</p>';o.classList.add('on');
   const {data}=await sb.from('products').select('*').eq('shop_id',id).order('name');
   const tg=(s.telegram||'').replace('@','');
@@ -145,7 +147,7 @@ async function openShop(id){
   ${s.photo_url?`<img src="${e(s.photo_url)}" style="width:100%;max-height:200px;object-fit:cover;border-radius:12px;margin-top:8px" alt="">`:''}
   <h2>${e(s.name)}</h2><p class="sm">${e(s.categories?.name||'')}</p>
   ${s.address?`<p>${e(s.address)}</p>`:''}${s.hours?`<p>Ish vaqti: ${e(s.hours)}</p>`:''}
-  <div>${s.phone?`<a class="btn" href="tel:${e(s.phone)}">Qo'ng'iroq qilish</a>`:''}${tg?`<a class="btn g" href="https://t.me/${e(tg)}" target="_blank" rel="noopener">Telegram</a>`:''}</div>
+  <div>${s.phone?`<a class="btn" href="tel:${e(s.phone)}" onclick="trk('${s.id}','call')">Qo'ng'iroq qilish</a>`:''}${tg?`<a class="btn g" href="https://t.me/${e(tg)}" target="_blank" rel="noopener" onclick="trk('${s.id}','tg')">Telegram</a>`:''}</div>
   <h3>Mahsulotlar</h3>`+((data||[]).map(p=>`<div class="card" style="${p.in_stock?'':'opacity:.5'}">${p.photo_url?`<img src="${e(p.photo_url)}" alt="">`:'<div class="ph"></div>'}<div><b>${e(p.name)}</b><div class="pr">${money(p.price)}</div>${p.in_stock?'':'<div class="sm">Tugagan</div>'}</div></div>`).join('')||'<p class="sm">Mahsulotlar hali qo\'shilmagan.</p>');
   if(s.lat!=null)map.setView([s.lat,s.lng],17);
 }
@@ -155,7 +157,7 @@ async function up(f){const b=await shrink(f),p=user.id+'/'+Date.now()+'.jpg';
   const {error}=await sb.storage.from('photos').upload(p,b,{contentType:'image/jpeg'});if(error)throw error;
   return sb.storage.from('photos').getPublicUrl(p).data.publicUrl}
 
-async function renderCab(){isAdm=false;await renderCab0();if(isAdm)adminBox()}
+async function renderCab(){isAdm=false;isSel=false;await renderCab0();$('stab').style.display=isSel&&$('cab').classList.contains('on')?'flex':'none';$('cab').classList.toggle('sl',isSel);if(isAdm&&(!isSel||sTab=='x'))adminBox()}
 async function renderCab0(){
   const c=$('cab');
   if(recov){c.innerHTML=`<h2>Yangi parol</h2><p class="sm">Yangi parolingizni kiriting (kamida 6 belgi).</p>${pwf('np','Yangi parol')}<button class="btn g" onclick="savePw()">Saqlash</button>`;return}
@@ -168,24 +170,7 @@ async function renderCab0(){
   const pf=r.data||{},role=pf.role||'buyer';isAdm=!!pf.is_admin;
   if(role=='driver'){renderDrv(c,pf);return}
   if(role!='seller'){c.innerHTML=`<h2>Kabinet</h2><p class="sm">${e(user.email)}</p><p style="margin:10px 0">Sotuvchi bo'lish uchun kodingizni kiriting.</p><input id="cd" placeholder="Sotuvchi kodi"><button class="btn g" onclick="redeem()">Tasdiqlash</button><button class="btn l" onclick="out()">Chiqish</button>`;return}
-  myShop=(await sb.from('shops').select('*').eq('owner_id',user.id).maybeSingle()).data;
-  ml=myShop?.lat??null;mg=myShop?.lng??null;
-  const v=k=>e(myShop?.[k]);
-  const opts=cats.map(x=>`<option value="${x.id}" ${myShop?.category_id==x.id?'selected':''}>${e(x.name)}</option>`).join('');
-  let h=`<h2>${myShop?'Mening do\'konim':'Do\'konni yarating'}</h2><p class="sm">${e(user.email)}</p>
-  <input id="sn" placeholder="Do'kon yoki xizmat nomi" value="${v('name')}"><select id="sc"><option value="">Kategoriya tanlang</option>${opts}</select>
-  <input id="sa" placeholder="Manzil" value="${v('address')}"><input id="sp" type="tel" placeholder="Telefon (+998...)" value="${v('phone')}">
-  <input id="st" placeholder="Telegram (@nom)" value="${v('telegram')}"><input id="sh" placeholder="Ish vaqti (8:00-20:00)" value="${v('hours')}">
-  <button class="btn l" onclick="getLoc()">Joylashuvimni belgilash</button><span class="sm" id="ls">${ml!=null?'Joylashuv belgilangan':'Do\'konda turib bosing'}</span>
-  <p class="sm" style="margin-top:8px">Do'kon rasmi</p><input id="sf" type="file" accept="image/*">
-  <button class="btn g" onclick="saveShop()">Saqlash</button>`;
-  if(myShop){
-    const ps=(await sb.from('products').select('*').eq('shop_id',myShop.id).order('created_at',{ascending:false})).data||[];
-    h+=`<h3>Yangi mahsulot</h3><input id="pn" placeholder="Nomi"><input id="pp" type="number" inputmode="numeric" placeholder="Narxi (so'm)"><input id="pf" type="file" accept="image/*"><button class="btn" onclick="addProd()">Qo'shish</button><h3>Mahsulotlarim</h3>`+
-    (ps.map(p=>`<div class="card">${p.photo_url?`<img src="${e(p.photo_url)}" alt="">`:'<div class="ph"></div>'}<div><b>${e(p.name)}</b><div class="pr" onclick="editPrice('${p.id}')">${money(p.price)} &#9998;</div>
-    <button class="btn l" style="padding:6px 10px" onclick="togStock('${p.id}',${!p.in_stock})">${p.in_stock?'Bor':'Tugagan'}</button><button class="btn l" style="padding:6px 10px" onclick="delProd('${p.id}')">O'chirish</button></div></div>`).join('')||'<p class="sm">Hali mahsulot yo\'q.</p>');
-  }
-  c.innerHTML=h+`<button class="btn l" style="margin-top:20px" onclick="out()">Chiqish</button>`;
+  isSel=true;await renderSel(c);
 }
 async function auth(reg){
   const em=$('em').value.trim(),pw=$('pw').value,cd=$('cd').value.trim();
@@ -220,7 +205,7 @@ async function addProd(){
   try{
     const o={shop_id:myShop.id,name,price};const f=$('pf').files[0];if(f)o.photo_url=await up(f);
     const r=await sb.from('products').insert(o);if(r.error)throw r.error;
-    toast('Qo\'shildi');renderCab();
+    toast('Qo\'shildi');sTab='p';renderCab();
   }catch(x){toast('Qo\'shib bo\'lmadi. Qayta urining')}
 }
 async function togStock(id,v){await sb.from('products').update({in_stock:v}).eq('id',id);renderCab()}
@@ -281,5 +266,45 @@ async function savePw(){const v=$('np').value;if(v.length<6)return toast('Parol 
   if(error)return toast('Parolni almashtirib bo\'lmadi. Havolani qayta oching');
   recov=false;toast('Parol almashtirildi');renderCab()}
 sb.auth.onAuthStateChange(ev=>{if(ev=='PASSWORD_RECOVERY'){recov=true;show('cab')}});
+let sTab='p',isSel=false;
+function selTab(k){if(!myShop&&k!='x')return toast('Avval Sozlamalar tabida do\'kon ma\'lumotlarini to\'ldiring');sTab=k;renderCab()}
+async function renderSel(c){
+  myShop=(await sb.from('shops').select('*').eq('owner_id',user.id).maybeSingle()).data;
+  ml=myShop?.lat??null;mg=myShop?.lng??null;
+  if(!myShop)sTab='x';
+  let h='';
+  if(sTab=='p'){const ps=(await sb.from('products').select('*').eq('shop_id',myShop.id).order('created_at',{ascending:false})).data||[];
+    h='<h2>Mahsulotlar</h2>'+(ps.map(p=>`<div class="card">${p.photo_url?`<img src="${e(p.photo_url)}" alt="">`:'<div class="ph"></div>'}<div><b>${e(p.name)}</b><div class="pr" onclick="editPrice('${p.id}')">${money(p.price)} &#9998;</div>
+    <button class="btn l" style="padding:6px 10px" onclick="togStock('${p.id}',${!p.in_stock})">${p.in_stock?'Bor':'Tugagan'}</button><button class="btn l" style="padding:6px 10px" onclick="delProd('${p.id}')">O'chirish</button></div></div>`).join('')||'<p class="sm">Hali mahsulot yo\'q. "Yangi mahsulot" tabidan qo\'shing.</p>')}
+  else if(sTab=='a')h=`<h2>Yangi mahsulot</h2><input id="pn" placeholder="Nomi"><input id="pp" type="number" inputmode="numeric" placeholder="Narxi (so'm)"><p class="sm">Rasm</p><input id="pf" type="file" accept="image/*"><button class="btn" onclick="addProd()">Qo'shish</button>`;
+  else if(sTab=='s')h=await statsHtml();
+  else h=settingsHtml();
+  c.innerHTML=h;
+  $('stab').innerHTML=[['p','Mahsulotlar'],['a','Yangi mahsulot'],['s','Statistika'],['x','Sozlamalar']].map(([k,t])=>`<button class="${sTab==k?'on':''}" onclick="selTab('${k}')">${t}</button>`).join('');
+}
+function settingsHtml(){
+  const v=k=>e(myShop?.[k]);
+  const opts=cats.map(x=>`<option value="${x.id}" ${myShop?.category_id==x.id?'selected':''}>${e(x.name)}</option>`).join('');
+  return `<h2>Sozlamalar</h2><p class="sm">${e(user.email)}</p><h3>${myShop?'Do\'kon ma\'lumotlari':'Do\'konni yarating'}</h3>
+  <input id="sn" placeholder="Do'kon yoki xizmat nomi" value="${v('name')}"><select id="sc"><option value="">Kategoriya tanlang</option>${opts}</select>
+  <input id="sa" placeholder="Manzil" value="${v('address')}"><input id="sp" type="tel" placeholder="Telefon (+998...)" value="${v('phone')}">
+  <input id="st" placeholder="Telegram (@nom)" value="${v('telegram')}"><input id="sh" placeholder="Ish vaqti (8:00-20:00)" value="${v('hours')}">
+  <button class="btn l" onclick="getLoc()">Joylashuvimni belgilash</button><span class="sm" id="ls">${ml!=null?'Joylashuv belgilangan':'Do\'konda turib bosing'}</span>
+  <p class="sm" style="margin-top:8px">Do'kon rasmi</p><input id="sf" type="file" accept="image/*">
+  <button class="btn g" onclick="saveShop()">Saqlash</button>
+  <h3>Parolni almashtirish</h3>${pwf('np','Yangi parol')}<button class="btn l" onclick="savePw()">Almashtirish</button>
+  <button class="btn l" style="margin-top:24px;display:block" onclick="out()">Chiqish</button>`}
+async function statsHtml(){
+  const {data,error}=await sb.rpc('my_shop_stats');
+  if(error)return '<h2>Statistika</h2><p class="sm">Statistika yuklanmadi. stats.sql ishga tushirilganini tekshiring.</p>';
+  const rows=data||[],ds=i=>new Date(Date.now()+5*36e5-i*864e5).toISOString().slice(0,10);
+  const sum=(k,n)=>rows.filter(r=>r.kind==k&&r.day>=ds(n-1)).reduce((a,r)=>a+r.n,0);
+  const days=[6,5,4,3,2,1,0].map(ds),cnt=d=>rows.filter(r=>r.kind=='view'&&r.day==d).reduce((a,r)=>a+r.n,0),mx=Math.max(1,...days.map(cnt));
+  const tr=(t,k)=>`<tr><td style="padding:8px 0">${t}</td><td><b>${sum(k,1)}</b></td><td><b>${sum(k,7)}</b></td><td><b>${sum(k,30)}</b></td></tr>`;
+  return `<h2>Statistika</h2><table style="width:100%;border-collapse:collapse"><tr class="sm" style="text-align:left"><th></th><th>Bugun</th><th>7 kun</th><th>30 kun</th></tr>${tr('Do\'kon ochildi','view')}${tr('Qo\'ng\'iroq bosildi','call')}${tr('Telegram bosildi','tg')}</table>
+  <h3>Oxirgi 7 kun: do'kon ochilishi</h3><div style="display:flex;align-items:flex-end;gap:6px;height:130px">${days.map(d=>{const n=cnt(d);return `<div style="flex:1;text-align:center"><div class="sm">${n}</div><div style="background:var(--o);height:${Math.round(n/mx*80)}px;min-height:2px;border-radius:4px 4px 0 0"></div><div class="sm">${d.slice(8)}</div></div>`}).join('')}</div>
+  <p class="sm" style="margin-top:14px">Raqamlar taxminiy: bir qurilmadan bir do'kon kuniga bir marta hisoblanadi, o'zingizning kirishlaringiz hisoblanmaydi.</p>`}
+function track(s,k){try{if(user&&s.owner_id==user.id)return;const key='kt_'+s.id+k+new Date().toDateString();if(localStorage.getItem(key))return;localStorage.setItem(key,1)}catch(x){}sb.rpc('track_event',{p_shop:s.id,p_kind:k})}
+function trk(id,k){const s=shops.find(x=>x.id==id);if(s)track(s,k)}
 loadData();
 </script></body></html>
