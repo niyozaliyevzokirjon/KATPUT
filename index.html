@@ -4,6 +4,8 @@
 <meta name="theme-color" content="#1B5E20">
 <title>KATPUT</title>
 <link rel="icon" href="logo.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <style>
 :root{--g:#1B5E20;--o:#E8590C;--c:#FBF3E0;--t:#1c2b1c;--m:#6b7a6b}
@@ -16,7 +18,7 @@ body{font:15px system-ui,sans-serif;background:var(--c);color:var(--t);height:10
 nav{position:absolute;bottom:0;left:0;right:0;height:58px;display:flex;background:#fff;border-top:1px solid #0001;z-index:40}
 nav button{flex:1;border:0;background:none;color:var(--m);font:inherit;font-size:12px}
 nav button.on{color:var(--o);font-weight:600}
-.ov{position:absolute;inset:0 0 58px 0;background:var(--c);z-index:10;overflow-y:auto;padding:16px;transform:scale(.96);opacity:0;pointer-events:none;transition:.22s}
+.ov{position:absolute;inset:0 0 58px 0;background:var(--c);z-index:10;overflow-y:auto;padding:16px;transform:scale(.9);opacity:0;pointer-events:none;transition:transform .28s cubic-bezier(.2,.8,.2,1),opacity .2s;will-change:transform,opacity}
 .ov.on{transform:none;opacity:1;pointer-events:auto}
 #shop{z-index:12}
 #drawer{position:absolute;top:0;bottom:58px;left:0;width:40%;min-width:150px;background:var(--c);z-index:30;transform:translateX(-100%);transition:.25s;padding:12px 10px;overflow-y:auto;font-size:14px}
@@ -63,7 +65,7 @@ h2{color:var(--g);margin:6px 0 8px}h3{color:var(--g);margin:16px 0 4px;font-size
 .ph9 span{font-weight:600;margin-right:6px}.ph9 input{border:0;margin:0;padding:12px 0;flex:1;min-width:0}
 .btn:disabled{opacity:.4}
 .pwb{position:relative}.pwb input{padding-right:48px}.eye{position:absolute;right:4px;top:9px;width:40px;height:40px;border:0;background:none;color:var(--m)}
-#stab{display:none;position:absolute;left:0;right:0;bottom:58px;height:50px;background:#fff;border-top:1px solid #0001;z-index:11}#stab button{flex:1;border:0;background:none;font:inherit;font-size:12px;color:var(--m);border-top:3px solid transparent}#stab button.on{color:var(--g);font-weight:700;border-top-color:var(--g)}#cab.sl{padding-bottom:72px}
+#stab{display:none;position:absolute;left:0;right:0;bottom:58px;height:50px;background:#fff;border-top:1px solid #0001;z-index:11}#stab button{flex:1;border:0;background:none;font:inherit;font-size:12px;color:var(--m);transition:color .2s}#stab button.on{color:var(--g);font-weight:700}#stab i{position:absolute;top:0;left:0;height:3px;background:var(--g);transition:transform .28s cubic-bezier(.2,.8,.2,1)}.fi{animation:tin .24s ease}@keyframes tin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}#cab.sl{padding-bottom:72px}
 .rm nav,.rm #map,.rm .top,.rm #loc,.rm #tbtn,.rm #ts,.rm #drawer,.rm #scrim,.rm #shop,.rm #srch{display:none!important}.rm #cab{inset:0 0 50px 0;transform:none;opacity:1;pointer-events:auto}.rm #stab{bottom:0}.rm #cab.sl{padding-bottom:16px}
 </style></head><body>
 <div id="zsp" role="img" aria-label="Zokki, Affordable convenience"><div class="zw"><svg width="130" height="130" viewBox="0 0 64 64"><defs><clipPath id="zpc"><polygon points="32,3 58,18 58,46 32,61 6,46 6,18"/></clipPath></defs><path class="zh" d="M32 3 L58 18 L58 46 L32 61"/><path class="zh" d="M32 3 L6 18 L6 46 L32 61"/><path class="zz" d="M22.24 43Q21.96 43 21.96 42.47Q21.96 41.94 22.21 41.66L36.8 22.79Q36.86 22.72 36.86 22.6Q36.86 22.48 36.55 22.48H27.08Q25.78 22.48 24.97 23.37Q24.69 23.67 24.56 24.05Q24.42 24.43 24.25 25.35Q24.07 26.27 24 26.34Q23.94 26.41 23.71 26.41Q23.49 26.41 23.43 26.32L23.66 21.53Q23.66 21 24.02 21H40.96Q41.21 21 41.21 21.5Q41.21 22 41.01 22.3L26.98 40.44Q26.94 40.52 26.8 40.71Q26.67 40.89 26.67 41.02Q26.67 41.44 27.39 41.44H38.39Q39.14 41.44 39.9 40.81Q40.67 40.18 41 39.11Q41.34 38.05 41.46 36.56Q41.51 36.32 41.78 36.32Q42.04 36.32 42.04 36.51V37.24L41.71 42.08Q41.7 42.25 41.7 42.41Q41.7 43 41.26 43Z"/><g clip-path="url(#zpc)"><g class="zs"><rect x="0" y="-4" width="9" height="72" fill="#ffffff" opacity=".22" transform="skewX(-20)"/></g></g></svg><svg class="zt" viewBox="0 0 72.59 9.8"><path class="zl" d="M0.66 9.8V9.3L7.64 0.37L7.71 0.64H0.74V0H8.4V0.5L1.42 9.43L1.35 9.16H8.55V9.8Z"/><path class="zl" d="M21.91 9.87Q20.82 9.87 19.88 9.5Q18.95 9.12 18.26 8.45Q17.57 7.77 17.19 6.87Q16.81 5.97 16.81 4.9Q16.81 3.83 17.19 2.93Q17.57 2.03 18.26 1.35Q18.95 0.68 19.88 0.3Q20.81 -0.07 21.91 -0.07Q23.01 -0.07 23.94 0.3Q24.86 0.67 25.55 1.35Q26.24 2.02 26.62 2.92Q27.01 3.83 27.01 4.9Q27.01 5.97 26.62 6.88Q26.24 7.78 25.55 8.45Q24.86 9.13 23.94 9.5Q23.01 9.87 21.91 9.87ZM21.91 9.22Q22.84 9.22 23.64 8.89Q24.44 8.57 25.03 7.98Q25.62 7.4 25.95 6.61Q26.28 5.83 26.28 4.9Q26.28 3.97 25.95 3.19Q25.63 2.4 25.03 1.82Q24.44 1.23 23.64 0.91Q22.84 0.58 21.91 0.58Q20.98 0.58 20.18 0.91Q19.38 1.23 18.78 1.82Q18.19 2.4 17.86 3.19Q17.53 3.97 17.53 4.9Q17.53 5.83 17.86 6.61Q18.19 7.39 18.78 7.98Q19.38 8.57 20.18 8.89Q20.98 9.22 21.91 9.22Z"/><path class="zl" d="M37.1 7.32 37.08 6.42 43.32 0H44.18L39.82 4.53L39.41 4.96ZM36.48 9.8V0H37.2V9.8ZM43.61 9.8 39.2 4.76 39.69 4.24 44.48 9.8Z"/><path class="zl" d="M53.95 7.32 53.92 6.42 60.16 0H61.02L56.66 4.53L56.25 4.96ZM53.33 9.8V0H54.04V9.8ZM60.45 9.8 56.04 4.76 56.54 4.24 61.32 9.8Z"/><path class="zl" d="M70.17 9.8V0H70.89V9.8Z"/></svg><div class="zq">Affordable convenience</div></div></div><script>(function(){var e=document.getElementById("zsp");if(!e)return;var d=false;function k(){if(d)return;d=true;e.classList.add("out");setTimeout(function(){if(e.parentNode)e.parentNode.removeChild(e)},400)}try{if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches){e.parentNode.removeChild(e);return}}catch(x){}e.addEventListener("click",k);setTimeout(k,3700)})()</script>
@@ -95,7 +97,7 @@ const map=L.map('map',{zoomControl:false}).setView([40.326658,71.323379],16);
 L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; OpenStreetMap'}).addTo(map);
 
 function toast(t){const x=$('toast');x.textContent=t;x.classList.add('on');setTimeout(()=>x.classList.remove('on'),2800)}
-function show(n){
+function show(n){if(n=='srch'||n=='cab'){const b=document.querySelector('nav button[data-s="'+n+'"]');if(b)$(n).style.transformOrigin=(b.getBoundingClientRect().left+b.offsetWidth/2)+'px 100%'}if(n=='cab'&&!$('cab').innerHTML)$('cab').innerHTML='<p class="sm">Yuklanmoqda...</p>';
   $('shop').classList.remove('on');drawer(0);document.body.classList.toggle('tx',n=='taxi');markers.forEach(m=>n=='taxi'?m.remove():m.addTo(map));mode=n;$('stab').style.display=(n=='cab'&&isSel)?'flex':'none';if(n!='cab')clearTimeout(drvT);if(n=='taxi')txPoll();else clearTimeout(pollT);
   ['srch','cab'].forEach(x=>$(x).classList.toggle('on',x==n));
   document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.s==n));
@@ -158,19 +160,19 @@ async function up(f){const b=await shrink(f),p=user.id+'/'+Date.now()+'.jpg';
   const {error}=await sb.storage.from('photos').upload(p,b,{contentType:'image/jpeg'});if(error)throw error;
   return sb.storage.from('photos').getPublicUrl(p).data.publicUrl}
 
-async function renderCab(){isAdm=false;isSel=false;isDrv=false;await renderCab0();const rm=isSel||isDrv;document.body.classList.toggle('rm',rm);$('stab').style.display=rm?'flex':'none';$('cab').classList.toggle('sl',rm);if(isAdm&&(!rm||sTab=='x'&&isSel||dTab=='x'&&isDrv))adminBox()}
+async function renderCab(){isAdm=false;isSel=false;isDrv=false;await renderCab0();const rm=isSel||isDrv;document.body.classList.toggle('rm',rm);$('stab').style.display=rm?'flex':'none';if(!rm){$('cab')._h=null;$('cab')._k=null;$('stab').dataset.sig=''}showInst();$('cab').classList.toggle('sl',rm);if(isAdm&&(!rm||sTab=='x'&&isSel||dTab=='x'&&isDrv))adminBox()}
 async function renderCab0(){
   const c=$('cab');
   if(recov){c.innerHTML=`<h2>Yangi parol</h2><p class="sm">Yangi parolingizni kiriting (kamida 6 belgi).</p>${pwf('np','Yangi parol')}<button class="btn g" onclick="savePw()">Saqlash</button>`;return}
   user=(await sb.auth.getSession()).data.session?.user||null;
-  if(!user){c.innerHTML=`<img src="logo.png" width="90" style="border-radius:16px"><h2>Sotuvchi kabineti</h2><p class="sm">Xaridorlar kirmasdan ko'radi. Sotuvchi bo'lish uchun ro'yxatdan o'ting va kodingizni kiriting.</p>
+  if(!user){c.innerHTML=`<div id="inst"></div><img src="logo.png" width="90" style="border-radius:16px"><h2>Sotuvchi kabineti</h2><p class="sm">Xaridorlar kirmasdan ko'radi. Sotuvchi bo'lish uchun ro'yxatdan o'ting va kodingizni kiriting.</p>
   <input id="em" type="email" placeholder="Email">${pwf('pw','Parol (kamida 6 belgi)')}<input id="cd" placeholder="Sotuvchi kodi (ixtiyoriy)">
   <button class="btn" onclick="auth(0)">Kirish</button><button class="btn g" onclick="auth(1)">Ro'yxatdan o'tish</button><p style="margin-top:12px"><a href="#" onclick="forgot();return false" style="color:var(--g)">Parolni unutdingizmi?</a></p>`;return}
   let r=await sb.from('profiles').select('role,is_admin,driver_name,driver_phone,driver_car').eq('id',user.id).maybeSingle();
   if(r.error)r=await sb.from('profiles').select('role').eq('id',user.id).maybeSingle();
   const pf=r.data||{},role=pf.role||'buyer';isAdm=!!pf.is_admin;
   if(role=='driver'){renderDrv(c,pf);return}
-  if(role!='seller'){c.innerHTML=`<h2>Kabinet</h2><p class="sm">${e(user.email)}</p><p style="margin:10px 0">Sotuvchi bo'lish uchun kodingizni kiriting.</p><input id="cd" placeholder="Sotuvchi kodi"><button class="btn g" onclick="redeem()">Tasdiqlash</button><button class="btn l" onclick="out()">Chiqish</button>`;return}
+  if(role!='seller'){c.innerHTML=`<div id="inst"></div><h2>Kabinet</h2><p class="sm">${e(user.email)}</p><p style="margin:10px 0">Sotuvchi bo'lish uchun kodingizni kiriting.</p><input id="cd" placeholder="Sotuvchi kodi"><button class="btn g" onclick="redeem()">Tasdiqlash</button><button class="btn l" onclick="out()">Chiqish</button>`;return}
   isSel=true;await renderSel(c);
 }
 async function auth(reg){
@@ -226,9 +228,10 @@ function order(){const ph='+998'+$('tp').value;$('ob').disabled=true;
     $('tm').classList.remove('on');txPoll()},()=>{$('ob').disabled=false})}
 async function txPoll(){clearTimeout(pollT);if(mode!='taxi')return;
   const {data}=await sb.rpc('taxi_status',{p_token:tk()}),o=data&&data[0],b=$('ts'),was=document.body.classList.contains('ord');
-  if(!o||!['new','accepted'].includes(o.status)){b.style.display='none';document.body.classList.remove('ord');if(was&&o&&o.status=='expired')toast('Haydovchi topilmadi. Qayta urinib ko\'ring');return}
+  if(!o||!['new','accepted'].includes(o.status)){b.style.display='none';b._h=null;document.body.classList.remove('ord');if(was&&o&&o.status=='expired')toast('Haydovchi topilmadi. Qayta urinib ko\'ring');return}
   document.body.classList.add('ord');b.style.display='block';
-  b.innerHTML=(o.status=='new'?'<b>Haydovchi qidirilmoqda...</b><p class="sm">Buyurtmangiz haydovchilarga yuborildi.</p>':`<b>Haydovchi qabul qildi</b><p>${e(o.driver_name||'')} ${e(o.driver_car||'')}</p>${o.driver_phone?`<a class="btn g" href="tel:${e(o.driver_phone)}">Qo'ng'iroq qilish</a>`:''}`)+'<button class="btn l" onclick="cancelOrd()">Buyurtmani bekor qilish</button>';
+  const hh=(o.status=='new'?'<b>Haydovchi qidirilmoqda...</b><p class="sm">Buyurtmangiz haydovchilarga yuborildi.</p>':`<b>Haydovchi qabul qildi</b><p>${e(o.driver_name||'')} ${e(o.driver_car||'')}</p>${o.driver_phone?`<a class="btn g" href="tel:${e(o.driver_phone)}">Qo'ng'iroq qilish</a>`:''}`)+'<button class="btn l" onclick="cancelOrd()">Buyurtmani bekor qilish</button>';
+  if(b._h!==hh){b.innerHTML=hh;b._h=hh}
   pollT=setTimeout(txPoll,5000)}
 async function cancelOrd(){await sb.rpc('cancel_taxi_order',{p_token:tk()});txPoll()}
 let isAdm=false,drvT=null,drvOn=false,seen=new Set(),skipped=new Set(),actx=null;
@@ -238,15 +241,15 @@ async function genCode(){const {data,error}=await sb.rpc('create_invite_code',{p
   $('ar').innerHTML=`<div class="card"><b style="font-size:26px;letter-spacing:.1em">${e(data)}</b><button class="btn l" onclick="cp('${e(data)}')">Nusxalash</button></div>`;listCodes()}
 function cp(t){navigator.clipboard.writeText(t).then(()=>toast('Nusxalandi'),()=>toast(t))}
 async function listCodes(){const {data}=await sb.rpc('list_invite_codes');$('al').innerHTML='<p class="sm">Ishlatilmagan kodlar:</p>'+((data||[]).map(x=>`<div class="sm">${e(x.code)} · ${x.kind=='seller'?'Sotuvchi':'Taksi'}</div>`).join('')||'<p class="sm">Yo\'q</p>')}
-function drvTab(k){dTab=k;renderCab()}
-function renderDrv(c,pf){isDrv=true;let h='';
+let drvPf={};
+function drvTab(k){dTab=k;renderDrv($('cab'),drvPf)}
+function renderDrv(c,pf){isDrv=true;drvPf=pf;let h='';
   if(dTab=='m')h=`<h2>Profil</h2><p class="sm">Bu ma'lumotlar mijozga ko'rinadi.</p><input id="dn" placeholder="Ismingiz" value="${e(pf.driver_name)}"><input id="dp" type="tel" placeholder="Telefon (+998...)" value="${e(pf.driver_phone)}"><input id="dc" placeholder="Mashina (Nexia, oq, 01A123BC)" value="${e(pf.driver_car)}"><button class="btn g" onclick="saveDrv()">Saqlash</button>`;
   else if(dTab=='x')h=`<h2>Sozlamalar</h2><p class="sm">${e(user.email)}</p><h3>Parolni almashtirish</h3>${pwf('np','Yangi parol')}<button class="btn l" onclick="savePw()">Almashtirish</button><button class="btn l" style="margin-top:24px;display:block" onclick="out()">Chiqish</button>`;
-  else h=`<h2>${dTab=='q'?'Jarayonda':'Buyurtmalar'}</h2>`+(dTab=='o'?`<button id="dt" class="btn${drvOn?'':' l'}" onclick="togDrv()">${drvOn?'Ishdaman':'Dam olyapman'}</button>`:'')+'<div id="dl"></div>';
-  c.innerHTML=h;
-  $('stab').innerHTML=[['o','Buyurtmalar'],['q','Jarayonda'],['m','Profil'],['x','Sozlamalar']].map(([k,t])=>`<button class="${dTab==k?'on':''}" onclick="drvTab('${k}')">${t}</button>`).join('');
+  else h=`<h2>${dTab=='q'?'Jarayonda':'Buyurtmalar'}</h2>`+(dTab=='o'?`<button id="dt" class="btn${drvOn?'':' l'}" onclick="togDrv()">${drvOn?'Ishdaman':'Dam olyapman'}</button>`:'')+'<div id="dl"><p class="sm">Yuklanmoqda...</p></div>';
+  setContent(c,h,'d'+dTab);stabSet(DRV,'drvTab',dTab);
   if(dTab=='o'||dTab=='q')drvPoll()}
-async function saveDrv(){const {error}=await sb.rpc('set_driver_info',{p_name:$('dn').value.trim(),p_phone:$('dp').value.trim(),p_car:$('dc').value.trim()});toast(error?error.message:'Saqlandi')}
+async function saveDrv(){const {error}=await sb.rpc('set_driver_info',{p_name:$('dn').value.trim(),p_phone:$('dp').value.trim(),p_car:$('dc').value.trim()});if(!error)Object.assign(drvPf,{driver_name:$('dn').value.trim(),driver_phone:$('dp').value.trim(),driver_car:$('dc').value.trim()});toast(error?error.message:'Saqlandi')}
 function togDrv(){drvOn=!drvOn;if(drvOn)beep();const b=$('dt');b.textContent=drvOn?'Ishdaman':'Dam olyapman';b.className='btn'+(drvOn?'':' l');drvPoll()}
 const gm=(la,ln)=>`https://www.google.com/maps?q=${la},${ln}`;
 let drvTok=0;
@@ -257,7 +260,7 @@ async function drvPoll(){clearTimeout(drvT);const dl=$('dl'),tok=++drvTok;if(!dl
     if(nw.some(o=>!seen.has(o.id))){beep();navigator.vibrate&&navigator.vibrate(300)}nw.forEach(o=>seen.add(o.id));
     h=nw.map(o=>`<div class="card" style="flex-wrap:wrap"><div><b>Yangi buyurtma</b><div class="sm">${Math.max(0,Math.round((Date.now()-new Date(o.created_at))/60000))} daqiqa oldin · <a href="${gm(o.lat,o.lng)}" target="_blank" rel="noopener">Joyni ko'rish</a></div></div><button class="btn" onclick="accOrd('${o.id}')">Qabul qilish</button><button class="btn l" onclick="skipOrd('${o.id}')">O'tkazib yuborish</button></div>`).join('')||'<p class="sm">Yangi buyurtma yo\'q. Kutilmoqda...</p>'}
   else h='<p class="sm">Buyurtma olish uchun "Ishdaman" ni yoqing.</p>';
-  if(tok!=drvTok)return;dl.innerHTML=h;drvT=setTimeout(drvPoll,5000)}
+  if(tok!=drvTok)return;if(dl._h!==h){dl.innerHTML=h;dl._h=h}drvT=setTimeout(drvPoll,5000)}
 async function accOrd(id){const {error}=await sb.rpc('accept_taxi_order',{p_id:id});if(error)toast(error.message);else dTab='q';renderCab()}
 function skipOrd(id){skipped.add(id);drvPoll()}
 async function doneOrd(id){await sb.rpc('complete_taxi_order',{p_id:id});drvPoll()}
@@ -273,21 +276,31 @@ async function savePw(){const v=$('np').value;if(v.length<6)return toast('Parol 
   recov=false;toast('Parol almashtirildi');renderCab()}
 sb.auth.onAuthStateChange(ev=>{if(ev=='PASSWORD_RECOVERY'){recov=true;show('cab')}});
 let sTab='p',isSel=false;
-function selTab(k){if(!myShop&&k!='x')return toast('Avval Sozlamalar tabida do\'kon ma\'lumotlarini to\'ldiring');sTab=k;renderCab()}
+
+const SEL=[['p','Mahsulotlar'],['a','Yangi mahsulot'],['s','Statistika'],['x','Sozlamalar']],DRV=[['o','Buyurtmalar'],['q','Jarayonda'],['m','Profil'],['x','Sozlamalar']],tc={};
+function setContent(c,h,key){if(c._h===h&&c._k===key)return;c.innerHTML=h;c._h=h;if(c._k!==key){c._k=key;c.classList.remove('fi');void c.offsetWidth;c.classList.add('fi')}}
+function stabSet(items,fn,act){const st=$('stab'),sig=items.map(x=>x[0]).join('');
+  if(st.dataset.sig!=sig){st.dataset.sig=sig;st.innerHTML='<i></i>'+items.map(([k,t])=>`<button data-k="${k}" onclick="${fn}('${k}')">${t}</button>`).join('')}
+  st.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.k==act));
+  const i=st.querySelector('i');i.style.width=100/items.length+'%';i.style.transform='translateX('+items.findIndex(x=>x[0]==act)*100+'%)'}
+function newProdHtml(){return `<h2>Yangi mahsulot</h2><input id="pn" placeholder="Nomi"><input id="pp" type="number" inputmode="numeric" placeholder="Narxi (so'm)"><p class="sm">Rasm</p><input id="pf" type="file" accept="image/*"><button class="btn" onclick="addProd()">Qo'shish</button>`}
+function selTab(k){if(!myShop&&k!='x')return toast('Avval Sozlamalar tabida do\'kon ma\'lumotlarini to\'ldiring');sTab=k;stabSet(SEL,'selTab',k);const c=$('cab');
+  if(k=='a')return setContent(c,newProdHtml(),'sa');
+  if(k=='x')return setContent(c,settingsHtml(),'sx');
+  if(tc[k])setContent(c,tc[k],'s'+k);renderSel(c)}
 async function renderSel(c){
   myShop=(await sb.from('shops').select('*').eq('owner_id',user.id).maybeSingle()).data;
   ml=myShop?.lat??null;mg=myShop?.lng??null;
   if(!myShop)sTab='x';
-  let h='';
-  if(sTab=='p'){const ps=(await sb.from('products').select('*').eq('shop_id',myShop.id).order('created_at',{ascending:false})).data||[];
+  const k=sTab;let h='';
+  if(k=='p'){const ps=(await sb.from('products').select('*').eq('shop_id',myShop.id).order('created_at',{ascending:false})).data||[];
     h='<h2>Mahsulotlar</h2>'+(ps.map(p=>`<div class="card">${p.photo_url?`<img src="${e(p.photo_url)}" alt="">`:'<div class="ph"></div>'}<div><b>${e(p.name)}</b><div class="pr" onclick="editPrice('${p.id}')">${money(p.price)} &#9998;</div>
-    <button class="btn l" style="padding:6px 10px" onclick="togStock('${p.id}',${!p.in_stock})">${p.in_stock?'Bor':'Tugagan'}</button><button class="btn l" style="padding:6px 10px" onclick="delProd('${p.id}')">O'chirish</button></div></div>`).join('')||'<p class="sm">Hali mahsulot yo\'q. "Yangi mahsulot" tabidan qo\'shing.</p>')}
-  else if(sTab=='a')h=`<h2>Yangi mahsulot</h2><input id="pn" placeholder="Nomi"><input id="pp" type="number" inputmode="numeric" placeholder="Narxi (so'm)"><p class="sm">Rasm</p><input id="pf" type="file" accept="image/*"><button class="btn" onclick="addProd()">Qo'shish</button>`;
-  else if(sTab=='s')h=await statsHtml();
+    <button class="btn l" style="padding:6px 10px" onclick="togStock('${p.id}',${!p.in_stock})">${p.in_stock?'Bor':'Tugagan'}</button><button class="btn l" style="padding:6px 10px" onclick="delProd('${p.id}')">O'chirish</button></div></div>`).join('')||'<p class="sm">Hali mahsulot yo\'q. "Yangi mahsulot" tabidan qo\'shing.</p>');tc.p=h}
+  else if(k=='a')h=newProdHtml();
+  else if(k=='s'){h=await statsHtml();tc.s=h}
   else h=settingsHtml();
-  c.innerHTML=h;
-  $('stab').innerHTML=[['p','Mahsulotlar'],['a','Yangi mahsulot'],['s','Statistika'],['x','Sozlamalar']].map(([k,t])=>`<button class="${sTab==k?'on':''}" onclick="selTab('${k}')">${t}</button>`).join('');
-}
+  if(sTab!=k)return;
+  setContent(c,h,'s'+k);stabSet(SEL,'selTab',k)}
 function settingsHtml(){
   const v=k=>e(myShop?.[k]);
   const opts=cats.map(x=>`<option value="${x.id}" ${myShop?.category_id==x.id?'selected':''}>${e(x.name)}</option>`).join('');
@@ -312,7 +325,12 @@ async function statsHtml(){
   <p class="sm" style="margin-top:14px">Raqamlar taxminiy: bir qurilmadan bir do'kon kuniga bir marta hisoblanadi, o'zingizning kirishlaringiz hisoblanmaydi.</p>`}
 function track(s,k){try{if(user&&s.owner_id==user.id)return;const key='kt_'+s.id+k+new Date().toDateString();if(localStorage.getItem(key))return;localStorage.setItem(key,1)}catch(x){}sb.rpc('track_event',{p_shop:s.id,p_kind:k})}
 function trk(id,k){const s=shops.find(x=>x.id==id);if(s)track(s,k)}
-let dTab='o',isDrv=false;
+let dTab='o',isDrv=false,dip=null;
+addEventListener('beforeinstallprompt',ev=>{ev.preventDefault();dip=ev;showInst()});
+addEventListener('appinstalled',()=>{dip=null;showInst()});
+function showInst(){const x=$('inst');if(x)x.innerHTML=dip?'<button class="btn g" style="margin-bottom:10px" onclick="doInst()">Ilovani o\'rnatish</button>':''}
+async function doInst(){if(!dip)return;dip.prompt();await dip.userChoice;dip=null;showInst()}
+if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 async function boot(){const {data:{session}}=await sb.auth.getSession();if(!session)return;
   const r=await sb.from('profiles').select('role').eq('id',session.user.id).maybeSingle(),ro=r.data&&r.data.role;
   if(ro=='seller'||ro=='driver'){document.body.classList.add('rm');show('cab')}}
