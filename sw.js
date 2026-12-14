@@ -1,20 +1,14 @@
-var V='hudud-v16';
-var SHELL=['./','index.html','manifest.webmanifest','icon-192.png','icon-512.png','logo-full.png',
-'bg-ikat2.jpg','bg-ikat3.jpg','bg-ikat4.jpg','bg-ikat5.jpg','bg-ikat6.jpg','bg-ikat7.jpg',
-'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css',
-'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js'];
-self.addEventListener('install',function(e){
- e.waitUntil(caches.open(V).then(function(c){return Promise.all(SHELL.map(function(u){return c.add(u).catch(function(){})}))}).then(function(){return self.skipWaiting()}));
-});
-self.addEventListener('activate',function(e){
- e.waitUntil(caches.keys().then(function(k){return Promise.all(k.filter(function(n){return n!==V}).map(function(n){return caches.delete(n)}))}).then(function(){return self.clients.claim()}));
-});
-self.addEventListener('fetch',function(e){
- var r=e.request;if(r.method!=='GET')return;
- var u=new URL(r.url);
- if(u.origin===location.origin){
-  e.respondWith(fetch(r,{cache:'no-cache'}).then(function(res){var cp=res.clone();caches.open(V).then(function(c){c.put(r,cp)});return res}).catch(function(){return caches.match(r).then(function(m){return m||caches.match('index.html')})}));
- }else if(u.hostname==='cdnjs.cloudflare.com'){
-  e.respondWith(caches.match(r).then(function(m){return m||fetch(r)}));
- }
-});
+const C='katput-v1',A=['./','index.html','logo.png','icon-192.png','icon-512.png','manifest.webmanifest'];
+self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(A)).then(()=>self.skipWaiting()))});
+self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!=C).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
+self.addEventListener('fetch',e=>{
+  const r=e.request,u=new URL(r.url);
+  if(r.method!='GET'||u.origin!=location.origin)return;
+  // sahifa: avval internetdan (yangilanish darrov ko'rinsin), internet bo'lmasa keshdan
+  if(r.mode=='navigate'||u.pathname.endsWith('index.html')){
+    e.respondWith(fetch(r).then(x=>{const c=x.clone();caches.open(C).then(ch=>ch.put(r,c));return x}).catch(()=>caches.match(r).then(m=>m||caches.match('index.html'))));
+    return}
+  // rasm va boshqa fayllar: keshdan darrov, orqada yangilanadi
+  e.respondWith(caches.match(r).then(m=>{
+    const f=fetch(r).then(x=>{const c=x.clone();caches.open(C).then(ch=>ch.put(r,c));return x}).catch(()=>m);
+    return m||f}))});
