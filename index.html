@@ -161,7 +161,7 @@ function doSearch(){clearTimeout(tm);tm=setTimeout(async()=>{
   if(!q){r.innerHTML=shops.filter(s=>!catF||s.category_id==catF).map(shopCard).join('')||'<p class="sm">Hozircha do\'konlar yo\'q.</p>';return}
   const {data,error}=await sb.from('products').select('*,shops(id,name)').ilike('name','%'+q+'%').order('price').limit(40);
   if(error){r.innerHTML='<p class="sm">Qidirishda xato. Qayta urining.</p>';return}
-  r.innerHTML=(data||[]).map(p=>`<div class="card" onclick="openShop('${p.shops.id}')">${p.photo_url?`<img loading="lazy" src="${e(p.photo_url)}" alt="">`:'<div class="ph"></div>'}<div><b>${e(p.name)}</b><div class="pr">${money(p.price)} / ${e(p.unit||'dona')}</div><div class="sm">${e(p.shops.name)}${p.in_stock?'':' · tugagan'}</div><div>${bd(p)}</div></div></div>`).join('')||'<p class="sm">Hech narsa topilmadi.</p>';
+  r.innerHTML=(data&&data.length?COLB:'')+'<div class="pg">'+(data||[]).map(p=>`<div class="card" onclick="openShop('${p.shops.id}')">${p.photo_url?`<img loading="lazy" src="${e(p.photo_url)}" alt="">`:'<div class="ph"></div>'}<div><b>${e(p.name)}</b><div class="pr">${money(p.price)} / ${e(p.unit||'dona')}</div><div class="sm">${e(p.shops.name)}${p.in_stock?'':' · tugagan'}</div><div>${bd(p)}</div></div></div>`).join('')+'</div>'+(data&&data.length?'':'<p class="sm">Hech narsa topilmadi.</p>');
 },250)}
 
 async function openShop(id){
@@ -174,7 +174,7 @@ async function openShop(id){
   <h2>${e(s.name)}</h2><p class="sm">${e(s.categories?.name||'')}</p><p>${ob(s.hours)}</p>
   ${s.hours?`<p>Ish vaqti: ${e(s.hours)}</p>`:''}
   <div>${s.phone?`<a class="btn" href="tel:${e(s.phone)}" onclick="trk('${s.id}','call')">Qo'ng'iroq qilish</a>`:''}${tg?`<a class="btn g" href="https://t.me/${e(tg)}" target="_blank" rel="noopener" onclick="trk('${s.id}','tg')">Telegram</a>`:''}</div>
-  <h3>Mahsulotlar</h3>`+((data||[]).length?`<input placeholder="Mahsulot qidirish" oninput="filtS(this.value)"><button class="btn l" id="colb" onclick="togCol()">${cols()==3?'2 ustun':'3 ustun'}</button><div class="pg${cols()==3?' c3':''}" id="sg">`+data.map(p=>`<div class="pc" data-n="${e(p.name.toLowerCase())}" style="${p.in_stock?'':'opacity:.55'}">${p.photo_url?`<img class="pi" src="${e(p.photo_url)}" alt="" loading="lazy">`:'<div class="pi"></div>'}<b>${e(p.name)}</b><div class="pr">${money(p.price)} / ${e(p.unit||'dona')}</div><div>${p.in_stock?'':'<span class="bg">Tugagan</span>'}${bd(p)}</div></div>`).join('')+'</div>':'<p class="sm">Mahsulotlar hali qo\'shilmagan.</p>');
+  <h3>Mahsulotlar</h3>`+((data||[]).length?`<input placeholder="Mahsulot qidirish" oninput="filtS(this.value)">${COLB}<div class="pg" id="sg">`+data.map(p=>`<div class="pc" data-n="${e(p.name.toLowerCase())}" style="${p.in_stock?'':'opacity:.55'}">${p.photo_url?`<img class="pi" src="${e(p.photo_url)}" alt="" loading="lazy">`:'<div class="pi"></div>'}<b>${e(p.name)}</b><div class="pr">${money(p.price)} / ${e(p.unit||'dona')}</div><div>${p.in_stock?'':'<span class="bg">Tugagan</span>'}${bd(p)}</div></div>`).join('')+'</div>':'<p class="sm">Mahsulotlar hali qo\'shilmagan.</p>');
   if(s.lat!=null)map.setView([s.lat,s.lng],17);
 }
 
@@ -346,7 +346,7 @@ async function delEdit(){if(!confirm('Mahsulot o\'chirilsinmi?'))return;await sb
 function cmpHtml(){return `<h2>Solishtirish</h2><input id="cs" placeholder="Mahsulot nomi (masalan: un)" oninput="cmpSearch()"><div id="cr"><p class="sm">Boshqa do'konlarda narxlarni ko'rish uchun mahsulot nomini yozing.</p></div><button class="btn g" style="margin-top:16px" onclick="viewAsBuyer()">Xaridor sifatida ko'rish</button>`}
 function cmpSearch(){clearTimeout(ctm);ctm=setTimeout(async()=>{const q=$('cs').value.trim(),r=$('cr');if(!q){r.innerHTML='<p class="sm">Boshqa do\'konlarda narxlarni ko\'rish uchun mahsulot nomini yozing.</p>';return}
   const {data}=await sb.from('products').select('*,shops(id,name)').ilike('name','%'+q+'%').order('price').limit(40);
-  r.innerHTML=(data||[]).map(p=>`<div class="card">${p.photo_url?`<img loading="lazy" src="${e(p.photo_url)}" alt="">`:'<div class="ph"></div>'}<div><b>${e(p.name)}</b><div class="pr">${money(p.price)} / ${e(p.unit||'dona')}</div><div class="sm">${e(p.shops.name)}</div><div>${p.shop_id==myShop.id?'<span class="bg d">Sizniki</span>':''}${bd(p)}</div></div></div>`).join('')||'<p class="sm">Hech narsa topilmadi.</p>'},250)}
+  r.innerHTML=(data&&data.length?COLB:'')+'<div class="pg">'+(data||[]).map(p=>`<div class="card">${p.photo_url?`<img loading="lazy" src="${e(p.photo_url)}" alt="">`:'<div class="ph"></div>'}<div><b>${e(p.name)}</b><div class="pr">${money(p.price)} / ${e(p.unit||'dona')}</div><div class="sm">${e(p.shops.name)}</div><div>${p.shop_id==myShop.id?'<span class="bg d">Sizniki</span>':''}${bd(p)}</div></div></div>`).join('')+'</div>'+(data&&data.length?'':'<p class="sm">Hech narsa topilmadi.</p>')},250)}
 function viewAsBuyer(){document.body.classList.remove('rm');document.body.classList.add('ab');$('stab').style.display='none';show('map')}
 function backSel(){document.body.classList.remove('ab');show('cab')}
 async function statsCard(){const {data,error}=await sb.rpc('my_shop_stats');if(error)return '';
@@ -408,7 +408,7 @@ async function renderSel(c){
   const k=sTab;let h='';
   if(k=='p'){const ps=(await sb.from('products').select('*').eq('shop_id',myShop.id).order('created_at',{ascending:false})).data||[];
     PR={};ps.forEach(p=>PR[p.id]=p);
-    h='<h2>Mahsulotlar</h2><input id="ps" placeholder="Mahsulotlaringiz ichidan qidirish" oninput="filtP()">'+(ps.length?'<div class="pg" id="pg">'+ps.map(p=>`<div class="pc" data-n="${e(p.name.toLowerCase())}" onclick="openEdit('${p.id}')" style="${p.in_stock?'':'opacity:.55'}">${p.photo_url?`<img class="pi" src="${e(p.photo_url)}" alt="" loading="lazy">`:'<div class="pi"></div>'}<b>${e(p.name)}</b><div class="pr">${money(p.price)} / ${e(p.unit||'dona')}</div><div>${p.in_stock?'':'<span class="bg">Tugagan</span>'}${bd(p)}</div></div>`).join('')+'</div>':'<p class="sm" style="margin-top:12px">Hali mahsulot yo\'q. "Yangi mahsulot" tabidan qo\'shing.</p>');tc.p=h}
+    h='<h2>Mahsulotlar</h2><input id="ps" placeholder="Mahsulotlaringiz ichidan qidirish" oninput="filtP()">'+(ps.length?''+COLB+'<div class="pg" id="pg">'+ps.map(p=>`<div class="pc" data-n="${e(p.name.toLowerCase())}" onclick="openEdit('${p.id}')" style="${p.in_stock?'':'opacity:.55'}">${p.photo_url?`<img class="pi" src="${e(p.photo_url)}" alt="" loading="lazy">`:'<div class="pi"></div>'}<b>${e(p.name)}</b><div class="pr">${money(p.price)} / ${e(p.unit||'dona')}</div><div>${p.in_stock?'':'<span class="bg">Tugagan</span>'}${bd(p)}</div></div>`).join('')+'</div>':'<p class="sm" style="margin-top:12px">Hali mahsulot yo\'q. "Yangi mahsulot" tabidan qo\'shing.</p>');tc.p=h}
   else if(k=='a')h=newProdHtml();
   else if(k=='c')h=cmpHtml();
   else{h=await profileHtml();tc.x=h}
@@ -469,13 +469,14 @@ function aboutSheet(){sheet(`<h2>Ilova haqida</h2>
 <p class="sm" style="margin-top:12px">Zokki tomonidan · KATPUT v1.0</p>
 <button class="btn l" onclick="closeSheet()">Yopish</button>`)}
 loadData();boot();navI();
-</script><style>.pg.c3{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.pg.c3 .pc{padding:5px;font-size:13px}
-.ov{position:fixed;inset:0;z-index:1500;background:#f7f1e1;overflow-y:auto;padding:12px 12px calc(90px + env(safe-area-inset-bottom))}
-.ov .pc.sel{outline:3px solid #1f5c2e}.ov .foot{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));display:flex;gap:8px}.ov .foot button{flex:1}
+</script><style>body.c3 .pg{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}body.c3 .pg .pc,body.c3 .pg .card{padding:5px;font-size:13px}.pg .card{display:block;margin:0;min-width:0;overflow-wrap:anywhere}.pg .card img,.pg .card .ph{width:100%;height:auto;aspect-ratio:1;display:block;margin-bottom:6px}.colb{display:flex;margin:8px 0 0 auto;width:42px;height:42px;align-items:center;justify-content:center;border:0;border-radius:12px;background:#fff;color:var(--g);box-shadow:0 1px 4px #0003}.colb .i2,body.c3 .colb .i3{display:block}.colb .i3,body.c3 .colb .i2{display:none}
+.mo{position:fixed;inset:0;z-index:1500;background:#f7f1e1;overflow-y:auto;padding:12px 12px calc(90px + env(safe-area-inset-bottom))}
+.mo .pc.sel{outline:3px solid #1f5c2e}.mo .foot{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));display:flex;gap:8px}.mo .foot button{flex:1}
 #pick{position:fixed;inset:0;z-index:2500;background:#0008;display:flex;align-items:flex-end}#pick div{background:#fff;width:100%;padding:14px;border-radius:16px 16px 0 0}#pick button{display:block;width:100%;margin:6px 0}
 #toast{z-index:3000!important}</style><script>
-function cols(){try{return +localStorage.getItem('kc')||2}catch(x){return 2}}
-function togCol(){const g=$('sg'),three=g.classList.toggle('c3');try{localStorage.setItem('kc',three?3:2)}catch(x){}$('colb').textContent=three?'2 ustun':'3 ustun'}
+const COLB='<button type="button" class="colb" onclick="togCol()" aria-label="Ustunlar sonini almashtirish"><svg class="i2" width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="3" width="5" height="5" rx="1.2"/><rect x="3" y="9.5" width="5" height="5" rx="1.2"/><rect x="3" y="16" width="5" height="5" rx="1.2"/><rect x="9.5" y="3" width="5" height="5" rx="1.2"/><rect x="9.5" y="9.5" width="5" height="5" rx="1.2"/><rect x="9.5" y="16" width="5" height="5" rx="1.2"/><rect x="16" y="3" width="5" height="5" rx="1.2"/><rect x="16" y="9.5" width="5" height="5" rx="1.2"/><rect x="16" y="16" width="5" height="5" rx="1.2"/></svg><svg class="i3" width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg></button>';
+function togCol(){const t=document.body.classList.toggle('c3');try{localStorage.setItem('kc',t?3:2)}catch(x){}}
+try{if(localStorage.getItem('kc')=='3')document.body.classList.add('c3')}catch(x){}
 function filtS(q){q=q.trim().toLowerCase();document.querySelectorAll('#sg .pc').forEach(c=>c.style.display=c.dataset.n.includes(q)?'':'none')}
 document.addEventListener('click',ev=>{const f=ev.target;if(f.type!=='file'||f.dataset.go)return;ev.preventDefault();
   const d=document.createElement('div');d.id='pick';d.innerHTML='<div><button class="btn g" data-c="1">📷 Kamera</button><button class="btn g" data-c="0">🖼 Galereya</button><button class="btn l">Bekor qilish</button></div>';
@@ -484,10 +485,10 @@ document.addEventListener('click',ev=>{const f=ev.target;if(f.type!=='file'||f.d
   document.body.appendChild(d)},true);
 let MT=[],MS=new Set(),mov;
 function multiClose(){mov.remove()}
-async function multiOpen(){MS=new Set();MT=[];mov=document.createElement('div');mov.className='ov';mov.innerHTML='<p>Yuklanmoqda...</p>';document.body.appendChild(mov);
+async function multiOpen(){MS=new Set();MT=[];mov=document.createElement('div');mov.className='mo';mov.innerHTML='<p>Yuklanmoqda...</p>';document.body.appendChild(mov);
   for(let i=0;;i+=1000){const {data,error}=await sb.from('product_templates').select('*').order('name').range(i,i+999);
     if(error){multiClose();return toast('Shablonlar yuklanmadi')}MT=MT.concat(data);if(data.length<1000)break}
-  mov.innerHTML='<input placeholder="Shablon qidirish" oninput="multiFilt(this.value)"><div class="pg c3">'+MT.map((t,i)=>`<div class="pc" data-n="${e(t.name.toLowerCase())}" onclick="multiTog(this,${i})">${t.photo_url?`<img class="pi" loading="lazy" src="${e(t.photo_url)}" alt="">`:'<div class="pi"></div>'}<b>${e(t.name)}</b></div>`).join('')+'</div>'+(MT.length?'':'<p class="sm">Hali shablon yo\'q.</p>')+'<div class="foot"><button class="btn l" onclick="multiClose()">Yopish</button><button class="btn g" id="mn" onclick="multiPrices()">Davom etish (0)</button></div>'}
+  mov.innerHTML='<input placeholder="Shablon qidirish" oninput="multiFilt(this.value)">'+COLB+'<div class="pg">'+MT.map((t,i)=>`<div class="pc" data-n="${e(t.name.toLowerCase())}" onclick="multiTog(this,${i})">${t.photo_url?`<img class="pi" loading="lazy" src="${e(t.photo_url)}" alt="">`:'<div class="pi"></div>'}<b>${e(t.name)}</b></div>`).join('')+'</div>'+(MT.length?'':'<p class="sm">Hali shablon yo\'q.</p>')+'<div class="foot"><button class="btn l" onclick="multiClose()">Yopish</button><button class="btn g" id="mn" onclick="multiPrices()">Davom etish (0)</button></div>'}
 function multiFilt(q){q=q.trim().toLowerCase();mov.querySelectorAll('.pc').forEach(c=>c.style.display=c.dataset.n.includes(q)?'':'none')}
 function multiTog(el,i){if(el.classList.toggle('sel'))MS.add(i);else MS.delete(i);$('mn').textContent='Davom etish ('+MS.size+')'}
 function multiPrices(){if(!MS.size)return toast('Mahsulot tanlang');
