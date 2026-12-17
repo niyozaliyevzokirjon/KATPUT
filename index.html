@@ -146,10 +146,10 @@ function renderDrawer(){
 function setCat(id){catF=id;renderDrawer();drawMarkers();drawer(0);show('map')}
 function drawMarkers(){
   markers.forEach(m=>m.remove());
-  const ic=s=>L.divIcon({html:`<div class="tp"><div class="ti">${s.photo_url?`<img src="${e(s.photo_url)}" alt="" onerror="this.style.display='none'">`:''}</div></div><div class="tl"><i class="od ${isOpen(s.hours)===true?'g':isOpen(s.hours)===false?'r':''}"></i>${e(s.name.length>14?s.name.slice(0,13)+'…':s.name)}</div>`,className:'',iconSize:[46,56],iconAnchor:[23,56]});
+  const ic=s=>L.divIcon({html:`<div class="tp"><div class="ti">${s.photo_url?`<img loading="lazy" src="${e(s.photo_url)}" alt="" onerror="this.style.display='none'">`:''}</div></div><div class="tl"><i class="od ${isOpen(s.hours)===true?'g':isOpen(s.hours)===false?'r':''}"></i>${e(s.name.length>14?s.name.slice(0,13)+'…':s.name)}</div>`,className:'',iconSize:[46,56],iconAnchor:[23,56]});
   markers=shops.filter(s=>(!catF||s.category_id==catF)&&s.lat!=null).map(s=>L.marker([s.lat,s.lng],{icon:ic(s)}).addTo(map).on('click',()=>openShop(s.id)));if(mode=='taxi')markers.forEach(m=>m.remove());
 }
-function shopCard(s){return `<div class="card" onclick="openShop('${s.id}')">${s.photo_url?`<img src="${e(s.photo_url)}" alt="">`:'<div class="ph"></div>'}<div><b>${e(s.name)}</b><div class="sm">${e(s.categories?.name||'')}${s.hours?' · '+e(s.hours):''}</div><div>${ob(s.hours)}</div></div></div>`}
+function shopCard(s){return `<div class="card" onclick="openShop('${s.id}')">${s.photo_url?`<img loading="lazy" src="${e(s.photo_url)}" alt="">`:'<div class="ph"></div>'}<div><b>${e(s.name)}</b><div class="sm">${e(s.categories?.name||'')}${s.hours?' · '+e(s.hours):''}</div><div>${ob(s.hours)}</div></div></div>`}
 
 function renderSrch(){
   $('srch').innerHTML=`<h2>Qidiruv</h2><input id="q" placeholder="Masalan: non, un, yog'" oninput="doSearch()"><div id="res"></div>`;
@@ -161,7 +161,7 @@ function doSearch(){clearTimeout(tm);tm=setTimeout(async()=>{
   if(!q){r.innerHTML=shops.filter(s=>!catF||s.category_id==catF).map(shopCard).join('')||'<p class="sm">Hozircha do\'konlar yo\'q.</p>';return}
   const {data,error}=await sb.from('products').select('*,shops(id,name)').ilike('name','%'+q+'%').order('price').limit(40);
   if(error){r.innerHTML='<p class="sm">Qidirishda xato. Qayta urining.</p>';return}
-  r.innerHTML=(data||[]).map(p=>`<div class="card" onclick="openShop('${p.shops.id}')">${p.photo_url?`<img src="${e(p.photo_url)}" alt="">`:'<div class="ph"></div>'}<div><b>${e(p.name)}</b><div class="pr">${money(p.price)} / ${e(p.unit||'dona')}</div><div class="sm">${e(p.shops.name)}${p.in_stock?'':' · tugagan'}</div><div>${bd(p)}</div></div></div>`).join('')||'<p class="sm">Hech narsa topilmadi.</p>';
+  r.innerHTML=(data||[]).map(p=>`<div class="card" onclick="openShop('${p.shops.id}')">${p.photo_url?`<img loading="lazy" src="${e(p.photo_url)}" alt="">`:'<div class="ph"></div>'}<div><b>${e(p.name)}</b><div class="pr">${money(p.price)} / ${e(p.unit||'dona')}</div><div class="sm">${e(p.shops.name)}${p.in_stock?'':' · tugagan'}</div><div>${bd(p)}</div></div></div>`).join('')||'<p class="sm">Hech narsa topilmadi.</p>';
 },250)}
 
 async function openShop(id){
@@ -170,11 +170,11 @@ async function openShop(id){
   const {data}=await sb.from('products').select('*').eq('shop_id',id).order('name');
   const tg=(s.telegram||'').replace('@','');
   o.innerHTML=`<button class="btn l" onclick="$('shop').classList.remove('on')">&larr; Orqaga</button>
-  ${s.photo_url?`<img src="${e(s.photo_url)}" style="width:100%;max-height:200px;object-fit:cover;border-radius:12px;margin-top:8px" alt="">`:''}
+  ${s.photo_url?`<img loading="lazy" src="${e(s.photo_url)}" style="width:100%;max-height:200px;object-fit:cover;border-radius:12px;margin-top:8px" alt="">`:''}
   <h2>${e(s.name)}</h2><p class="sm">${e(s.categories?.name||'')}</p><p>${ob(s.hours)}</p>
-  ${s.address?`<p>${e(s.address)}</p>`:''}${s.hours?`<p>Ish vaqti: ${e(s.hours)}</p>`:''}
+  ${s.hours?`<p>Ish vaqti: ${e(s.hours)}</p>`:''}
   <div>${s.phone?`<a class="btn" href="tel:${e(s.phone)}" onclick="trk('${s.id}','call')">Qo'ng'iroq qilish</a>`:''}${tg?`<a class="btn g" href="https://t.me/${e(tg)}" target="_blank" rel="noopener" onclick="trk('${s.id}','tg')">Telegram</a>`:''}</div>
-  <h3>Mahsulotlar</h3>`+((data||[]).length?'<div class="pg">'+data.map(p=>`<div class="pc" style="${p.in_stock?'':'opacity:.55'}">${p.photo_url?`<img class="pi" src="${e(p.photo_url)}" alt="" loading="lazy">`:'<div class="pi"></div>'}<b>${e(p.name)}</b><div class="pr">${money(p.price)} / ${e(p.unit||'dona')}</div><div>${p.in_stock?'':'<span class="bg">Tugagan</span>'}${bd(p)}</div></div>`).join('')+'</div>':'<p class="sm">Mahsulotlar hali qo\'shilmagan.</p>');
+  <h3>Mahsulotlar</h3>`+((data||[]).length?`<input placeholder="Mahsulot qidirish" oninput="filtS(this.value)"><button class="btn l" id="colb" onclick="togCol()">${cols()==3?'2 ustun':'3 ustun'}</button><div class="pg${cols()==3?' c3':''}" id="sg">`+data.map(p=>`<div class="pc" data-n="${e(p.name.toLowerCase())}" style="${p.in_stock?'':'opacity:.55'}">${p.photo_url?`<img class="pi" src="${e(p.photo_url)}" alt="" loading="lazy">`:'<div class="pi"></div>'}<b>${e(p.name)}</b><div class="pr">${money(p.price)} / ${e(p.unit||'dona')}</div><div>${p.in_stock?'':'<span class="bg">Tugagan</span>'}${bd(p)}</div></div>`).join('')+'</div>':'<p class="sm">Mahsulotlar hali qo\'shilmagan.</p>');
   if(s.lat!=null)map.setView([s.lat,s.lng],17);
 }
 
@@ -218,7 +218,7 @@ async function saveShop(){
   const name=$('sn').value.trim(),cat=$('sc').value;
   if(!name||!cat)return toast('Nom va kategoriyani kiriting');
   try{
-    const o={name,category_id:+cat,address:$('sa').value.trim(),phone:$('sp').value.trim(),telegram:$('st').value.trim(),hours:$('sh').value.trim(),lat:ml,lng:mg};
+    const o={name,category_id:+cat,phone:$('sp').value.trim(),telegram:$('st').value.trim(),hours:$('sh').value.trim(),lat:ml,lng:mg};
     const f=$('sf').files[0];if(f)o.photo_url=await up(f);
     const r=myShop?await sb.from('shops').update(o).eq('id',myShop.id):await sb.from('shops').insert({...o,owner_id:user.id});
     if(r.error)throw r.error;
@@ -319,12 +319,12 @@ function segVal(id){const b=document.querySelector('#'+id+' .on');return b?b.dat
 function setUnit(id,u){document.querySelectorAll('#'+id+' button').forEach(b=>b.classList.toggle('on',b.dataset.u==u))}
 const segH=(id,u)=>`<div class="seg" id="${id}"><button type="button" data-u="kg" class="${u=='kg'?'on':''}" onclick="segSet(this)">kg</button><button type="button" data-u="dona" class="${u=='kg'?'':'on'}" onclick="segSet(this)">dona</button></div>`;
 function gl(cb){navigator.geolocation.getCurrentPosition(p=>cb(p.coords.latitude,p.coords.longitude),()=>toast('Joylashuvga ruxsat bering'),{enableHighAccuracy:true,timeout:15000})}
-function newProdHtml(){tplPhoto=null;return `<h2>Yangi mahsulot</h2><input id="tsq" placeholder="Shablon qidirish (masalan: non)" oninput="tplSearch()"><div id="tres"></div>
+function newProdHtml(){tplPhoto=null;return `<h2>Yangi mahsulot</h2><button class="btn g" onclick="multiOpen()">Shablonlardan ko\'p qo\'shish</button><input id="tsq" placeholder="Shablon qidirish (masalan: non)" oninput="tplSearch()"><div id="tres"></div>
 <div style="display:flex;gap:10px;margin-top:8px"><label class="phu" id="npv"><span class="pl">+</span><input id="pf" type="file" accept="image/*" hidden onchange="prev(this,'npv')"></label><div style="flex:1"><input id="pn" placeholder="Nomi"><input id="pp" type="number" inputmode="numeric" placeholder="Narxi (so'm)"></div></div>
 ${segH('nu','dona')}<label class="ck"><input type="checkbox" id="ndl">Yetkazib berish bor</label><label class="ck"><input type="checkbox" id="ndc">Chegirma bor</label>${isAdm?'<label class="ck"><input type="checkbox" id="stp">Shablon sifatida saqlash (admin)</label>':''}<button class="btn" onclick="addProd()">Qo'shish</button>`}
 function tplSearch(){clearTimeout(ttm);ttm=setTimeout(async()=>{const q=$('tsq').value.trim(),r=$('tres');if(!q){r.innerHTML='';return}
   const {data}=await sb.from('product_templates').select('*').ilike('name','%'+q+'%').limit(8);TPL=data||[];
-  r.innerHTML=TPL.map(t=>`<div class="card" onclick="pickTpl('${t.id}')">${t.photo_url?`<img src="${e(t.photo_url)}" alt="">`:'<div class="ph"></div>'}<div><b>${e(t.name)}</b><div class="sm">${t.unit}</div></div></div>`).join('')||'<p class="sm">Shablon topilmadi, o\'zingiz kiriting.</p>'},250)}
+  r.innerHTML=TPL.map(t=>`<div class="card" onclick="pickTpl('${t.id}')">${t.photo_url?`<img loading="lazy" src="${e(t.photo_url)}" alt="">`:'<div class="ph"></div>'}<div><b>${e(t.name)}</b><div class="sm">${t.unit}</div></div></div>`).join('')||'<p class="sm">Shablon topilmadi, o\'zingiz kiriting.</p>'},250)}
 function pickTpl(id){const t=TPL.find(x=>x.id==id);if(!t)return;$('pn').value=t.name;setUnit('nu',t.unit);tplPhoto=t.photo_url||null;$('npv').style.backgroundImage=t.photo_url?'url('+t.photo_url+')':'';$('tres').innerHTML='';$('tsq').value='';$('pp').focus()}
 async function addProd(){const name=$('pn').value.trim(),pr=$('pp').value;if(!name||pr==='')return toast('Nom va narxni kiriting');
   toast('Saqlanmoqda...');
@@ -346,7 +346,7 @@ async function delEdit(){if(!confirm('Mahsulot o\'chirilsinmi?'))return;await sb
 function cmpHtml(){return `<h2>Solishtirish</h2><input id="cs" placeholder="Mahsulot nomi (masalan: un)" oninput="cmpSearch()"><div id="cr"><p class="sm">Boshqa do'konlarda narxlarni ko'rish uchun mahsulot nomini yozing.</p></div><button class="btn g" style="margin-top:16px" onclick="viewAsBuyer()">Xaridor sifatida ko'rish</button>`}
 function cmpSearch(){clearTimeout(ctm);ctm=setTimeout(async()=>{const q=$('cs').value.trim(),r=$('cr');if(!q){r.innerHTML='<p class="sm">Boshqa do\'konlarda narxlarni ko\'rish uchun mahsulot nomini yozing.</p>';return}
   const {data}=await sb.from('products').select('*,shops(id,name)').ilike('name','%'+q+'%').order('price').limit(40);
-  r.innerHTML=(data||[]).map(p=>`<div class="card">${p.photo_url?`<img src="${e(p.photo_url)}" alt="">`:'<div class="ph"></div>'}<div><b>${e(p.name)}</b><div class="pr">${money(p.price)} / ${e(p.unit||'dona')}</div><div class="sm">${e(p.shops.name)}</div><div>${p.shop_id==myShop.id?'<span class="bg d">Sizniki</span>':''}${bd(p)}</div></div></div>`).join('')||'<p class="sm">Hech narsa topilmadi.</p>'},250)}
+  r.innerHTML=(data||[]).map(p=>`<div class="card">${p.photo_url?`<img loading="lazy" src="${e(p.photo_url)}" alt="">`:'<div class="ph"></div>'}<div><b>${e(p.name)}</b><div class="pr">${money(p.price)} / ${e(p.unit||'dona')}</div><div class="sm">${e(p.shops.name)}</div><div>${p.shop_id==myShop.id?'<span class="bg d">Sizniki</span>':''}${bd(p)}</div></div></div>`).join('')||'<p class="sm">Hech narsa topilmadi.</p>'},250)}
 function viewAsBuyer(){document.body.classList.remove('rm');document.body.classList.add('ab');$('stab').style.display='none';show('map')}
 function backSel(){document.body.classList.remove('ab');show('cab')}
 async function statsCard(){const {data,error}=await sb.rpc('my_shop_stats');if(error)return '';
@@ -359,11 +359,11 @@ async function statsCard(){const {data,error}=await sb.rpc('my_shop_stats');if(e
   <p class="sm" style="margin-top:8px">Raqamlar taxminiy: bir qurilmadan bir do'kon kuniga bir marta hisoblanadi.</p></details>`}
 async function profileHtml(){const m=myShop,cat=cats.find(x=>x.id==m.category_id);
   const row=(k,t,val)=>`<div class="rw" onclick="editRow('${k}')"><span class="sm">${t}</span><div>${val?e(val):'<span class="sm">Kiritilmagan</span>'}</div><span class="pen">&#9998;</span></div>`;
-  return `<label class="av">${m.photo_url?`<img src="${e(m.photo_url)}" alt="">`:''}<span class="pl">+</span><input type="file" accept="image/*" hidden onchange="newPhoto(this)"></label>
+  return `<label class="av">${m.photo_url?`<img loading="lazy" src="${e(m.photo_url)}" alt="">`:''}<span class="pl">+</span><input type="file" accept="image/*" hidden onchange="newPhoto(this)"></label>
 <h2 style="text-align:center;margin:0">${e(m.name)}</h2><p class="sm" style="text-align:center">${e(cat?cat.name:'')}</p>
 ${m.hidden?'<div class="card" style="background:#fde8dc;display:block">Do\'koningiz vaqtincha to\'xtatilgan va xaridorlarga ko\'rinmaydi. Ma\'lumot uchun admin bilan bog\'laning.</div>':''}${await statsCard()}
 <button class="btn l" id="edb" onclick="togEd()">${document.body.classList.contains('ed')?'Tayyor':'Ma\'lumotlarni sozlash'}</button>
-${row('name','Nom',m.name)}${row('cat','Biznes turi',cat?cat.name:'')}${row('address','Manzil',m.address)}${row('loc','Joylashuv',m.lat!=null?'Xaritada belgilangan':'')}${row('phone','Telefon',m.phone)}${row('tg','Telegram',m.telegram)}${row('hours','Ish vaqti',m.hours)}
+${row('name','Nom',m.name)}${row('cat','Biznes turi',cat?cat.name:'')}${row('loc','Joylashuv',m.lat!=null?'Xaritada belgilangan':'')}${row('phone','Telefon',m.phone)}${row('tg','Telegram',m.telegram)}${row('hours','Ish vaqti',m.hours)}
 <h3>Parol</h3>${pwf('np','Yangi parol')}<button class="btn l" onclick="savePw()">Almashtirish</button><p style="margin-top:14px"><a href="#" onclick="aboutSheet();return false" style="color:var(--g)">Ilova haqida va maxfiylik</a></p>
 <button class="btn l" style="margin-top:24px;display:block" onclick="out()">Chiqish</button>`}
 function togEd(){const on=document.body.classList.toggle('ed');$('edb').textContent=on?'Tayyor':'Ma\'lumotlarni sozlash'}
@@ -419,7 +419,7 @@ function settingsHtml(){
   const opts=cats.map(x=>`<option value="${x.id}" ${myShop?.category_id==x.id?'selected':''}>${e(x.name)}</option>`).join('');
   return `<h2>Sozlamalar</h2><p class="sm">${e(user.email)}</p><h3>${myShop?'Do\'kon ma\'lumotlari':'Do\'konni yarating'}</h3>
   <input id="sn" placeholder="Do'kon yoki xizmat nomi" value="${v('name')}"><select id="sc"><option value="">Kategoriya tanlang</option>${opts}</select>
-  <input id="sa" placeholder="Manzil" value="${v('address')}"><input id="sp" type="tel" placeholder="Telefon (+998...)" value="${v('phone')}">
+  <input id="sp" type="tel" placeholder="Telefon (+998...)" value="${v('phone')}">
   <input id="st" placeholder="Telegram (@nom)" value="${v('telegram')}"><input id="sh" placeholder="Ish vaqti (8:00-20:00)" value="${v('hours')}">
   <button class="btn l" onclick="getLoc()">Joylashuvimni belgilash</button><span class="sm" id="ls">${ml!=null?'Joylashuv belgilangan':'Do\'konda turib bosing'}</span>
   <p class="sm" style="margin-top:8px">Do'kon rasmi</p><input id="sf" type="file" accept="image/*">
@@ -461,7 +461,7 @@ function aboutSheet(){sheet(`<h2>Ilova haqida</h2>
 <h3>Maxfiylik</h3>
 <p class="sm"><b>Joylashuv.</b> Faqat siz "Mening joyim" tugmasini bosganingizda yoki taksi buyurtma qilganingizda so'raladi va faqat shu maqsadda ishlatiladi.</p>
 <p class="sm"><b>Taksi.</b> Telefon raqamingiz va joyingiz faqat buyurtmani qabul qilgan haydovchiga ko'rinadi. Qabul qilinmagan buyurtma 10 daqiqada yopiladi. Yakunlangan, bekor qilingan yoki muddati o'tgan buyurtmalar 24 soatdan keyin o'chiriladi.</p>
-<p class="sm"><b>Sotuvchi va haydovchi.</b> Email faqat kirish uchun ishlatiladi va boshqalarga ko'rinmaydi. Do'kon ma'lumotlari (nom, manzil, telefon, Telegram, ish vaqti, rasm, joylashuv) va mahsulotlar hammaga ochiq.</p>
+<p class="sm"><b>Sotuvchi va haydovchi.</b> Email faqat kirish uchun ishlatiladi va boshqalarga ko'rinmaydi. Do'kon ma'lumotlari (nom, telefon, Telegram, ish vaqti, rasm, joylashuv) va mahsulotlar hammaga ochiq.</p>
 <p class="sm"><b>Statistika.</b> Faqat do'kon necha marta ochilgani va tugmalar necha marta bosilgani sanaladi, kim bosgani saqlanmaydi.</p>
 <p class="sm">Ma'lumotlaringiz uchinchi shaxslarga sotilmaydi va berilmaydi.</p>
 <h3>Aloqa</h3>
@@ -469,4 +469,31 @@ function aboutSheet(){sheet(`<h2>Ilova haqida</h2>
 <p class="sm" style="margin-top:12px">Zokki tomonidan · KATPUT v1.0</p>
 <button class="btn l" onclick="closeSheet()">Yopish</button>`)}
 loadData();boot();navI();
+</script><style>.pg.c3{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.pg.c3 .pc{padding:5px;font-size:13px}
+.ov{position:fixed;inset:0;z-index:1500;background:#f7f1e1;overflow-y:auto;padding:12px 12px calc(90px + env(safe-area-inset-bottom))}
+.ov .pc.sel{outline:3px solid #1f5c2e}.ov .foot{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));display:flex;gap:8px}.ov .foot button{flex:1}
+#pick{position:fixed;inset:0;z-index:2500;background:#0008;display:flex;align-items:flex-end}#pick div{background:#fff;width:100%;padding:14px;border-radius:16px 16px 0 0}#pick button{display:block;width:100%;margin:6px 0}
+#toast{z-index:3000!important}</style><script>
+function cols(){try{return +localStorage.getItem('kc')||2}catch(x){return 2}}
+function togCol(){const g=$('sg'),three=g.classList.toggle('c3');try{localStorage.setItem('kc',three?3:2)}catch(x){}$('colb').textContent=three?'2 ustun':'3 ustun'}
+function filtS(q){q=q.trim().toLowerCase();document.querySelectorAll('#sg .pc').forEach(c=>c.style.display=c.dataset.n.includes(q)?'':'none')}
+document.addEventListener('click',ev=>{const f=ev.target;if(f.type!=='file'||f.dataset.go)return;ev.preventDefault();
+  const d=document.createElement('div');d.id='pick';d.innerHTML='<div><button class="btn g" data-c="1">📷 Kamera</button><button class="btn g" data-c="0">🖼 Galereya</button><button class="btn l">Bekor qilish</button></div>';
+  d.onclick=x=>{const c=x.target.dataset.c;if(x.target!==d&&x.target.tagName!='BUTTON')return;d.remove();if(c===undefined)return;
+    if(c=='1')f.setAttribute('capture','environment');else f.removeAttribute('capture');f.dataset.go=1;f.click();delete f.dataset.go};
+  document.body.appendChild(d)},true);
+let MT=[],MS=new Set(),mov;
+function multiClose(){mov.remove()}
+async function multiOpen(){MS=new Set();MT=[];mov=document.createElement('div');mov.className='ov';mov.innerHTML='<p>Yuklanmoqda...</p>';document.body.appendChild(mov);
+  for(let i=0;;i+=1000){const {data,error}=await sb.from('product_templates').select('*').order('name').range(i,i+999);
+    if(error){multiClose();return toast('Shablonlar yuklanmadi')}MT=MT.concat(data);if(data.length<1000)break}
+  mov.innerHTML='<input placeholder="Shablon qidirish" oninput="multiFilt(this.value)"><div class="pg c3">'+MT.map((t,i)=>`<div class="pc" data-n="${e(t.name.toLowerCase())}" onclick="multiTog(this,${i})">${t.photo_url?`<img class="pi" loading="lazy" src="${e(t.photo_url)}" alt="">`:'<div class="pi"></div>'}<b>${e(t.name)}</b></div>`).join('')+'</div>'+(MT.length?'':'<p class="sm">Hali shablon yo\'q.</p>')+'<div class="foot"><button class="btn l" onclick="multiClose()">Yopish</button><button class="btn g" id="mn" onclick="multiPrices()">Davom etish (0)</button></div>'}
+function multiFilt(q){q=q.trim().toLowerCase();mov.querySelectorAll('.pc').forEach(c=>c.style.display=c.dataset.n.includes(q)?'':'none')}
+function multiTog(el,i){if(el.classList.toggle('sel'))MS.add(i);else MS.delete(i);$('mn').textContent='Davom etish ('+MS.size+')'}
+function multiPrices(){if(!MS.size)return toast('Mahsulot tanlang');
+  mov.innerHTML='<h2>Narxlarni yozing</h2>'+[...MS].map(i=>`<label><b>${e(MT[i].name)}</b> <span class="sm">/ ${e(MT[i].unit||'dona')}</span><input class="mp" data-i="${i}" type="number" inputmode="numeric" placeholder="Narxi (so'm)"></label>`).join('')+'<div class="foot"><button class="btn l" onclick="multiClose()">Yopish</button><button class="btn g" id="ms" onclick="multiSave()">Saqlash</button></div>';mov.scrollTop=0}
+async function multiSave(){const a=[...mov.querySelectorAll('.mp')].filter(x=>x.value!=='').map(x=>{const t=MT[x.dataset.i];return{shop_id:myShop.id,name:t.name,price:+x.value,photo_url:t.photo_url||null,unit:t.unit||'dona'}});
+  if(!a.length)return toast('Kamida bitta narx yozing');$('ms').disabled=true;
+  const r=await sb.from('products').insert(a);if(r.error){$('ms').disabled=false;return toast('Saqlanmadi. Qayta urining')}
+  multiClose();toast(a.length+' ta mahsulot qo\'shildi');sTab='p';renderCab()}
 </script></body></html>
