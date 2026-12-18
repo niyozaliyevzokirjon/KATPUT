@@ -64,7 +64,7 @@ h2{color:var(--g);margin:6px 0 8px}h3{color:var(--g);margin:16px 0 4px;font-size
 #tm.on{display:flex}
 #tm>div{background:var(--c);width:100%;padding:18px;border-radius:18px 18px 0 0}
 .ph9{display:flex;align-items:center;background:#fff;border:1px solid #0003;border-radius:10px;margin:8px 0;padding:0 12px}
-.ph9 span{font-weight:600;margin-right:6px}.ph9 input{border:0;margin:0;padding:12px 0;flex:1;min-width:0}
+.ph9:focus-within{border-color:#1f5c2e;box-shadow:0 0 0 3px #1f5c2e33}.ph9 input,.ph9 input:focus{outline:0;box-shadow:none;border:0;background:transparent;border-radius:0}.ph9 span{font-weight:600;margin-right:6px}.ph9 input{border:0;margin:0;padding:12px 0;flex:1;min-width:0}
 .btn:disabled{opacity:.4}
 .pwb{position:relative}.pwb input{padding-right:48px}.eye{position:absolute;right:4px;top:9px;width:40px;height:40px;border:0;background:none;color:var(--m)}
 #stab{display:none;z-index:11}.fi{animation:tin .24s ease}@keyframes tin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}#cab.sl{padding-bottom:72px}
@@ -249,14 +249,14 @@ function order(){const ph='+998'+$('tp').value;$('ob').disabled=true;
   locate(async ll=>{const {error}=await sb.rpc('create_taxi_order',{p_token:tk(),p_phone:ph,p_lat:ll[0],p_lng:ll[1]});
     if(error){toast(error.message);$('ob').disabled=false;return}
     $('tm').classList.remove('on');txPoll()},()=>{$('ob').disabled=false})}
-async function txPoll(){clearTimeout(pollT);if(mode!='taxi')return;
+async function txPoll(){clearTimeout(pollT);if(mode!='taxi'&&!document.body.classList.contains('ord'))return;
   const {data}=await sb.rpc('taxi_status',{p_token:tk()}),o=data&&data[0],b=$('ts'),was=document.body.classList.contains('ord');
   if(!o||!['new','accepted'].includes(o.status)){b.style.display='none';b._h=null;document.body.classList.remove('ord');if(was&&o&&o.status=='expired')toast('Haydovchi topilmadi. Qayta urinib ko\'ring');return}
   document.body.classList.add('ord');b.style.display='block';
   const hh=(o.status=='new'?'<b>Haydovchi qidirilmoqda...</b><p class="sm">Buyurtmangiz haydovchilarga yuborildi.</p>':`<b>Haydovchi qabul qildi</b><p>${e(o.driver_name||'')} ${e(o.driver_car||'')}</p>${o.driver_phone?`<a class="btn g" href="tel:${e(o.driver_phone)}">Qo'ng'iroq qilish</a>`:''}`)+'<button class="btn l" onclick="cancelOrd()">Buyurtmani bekor qilish</button>';
   if(b._h!==hh){b.innerHTML=hh;b._h=hh}
   pollT=setTimeout(txPoll,5000)}
-async function cancelOrd(){await sb.rpc('cancel_taxi_order',{p_token:tk()});txPoll()}
+async function cancelOrd(){const {error}=await sb.rpc('cancel_taxi_order',{p_token:tk()});if(error)return toast('Bekor qilinmadi. Qayta urining');const b=$('ts');b.style.display='none';b._h=null;document.body.classList.remove('ord');toast('Buyurtma bekor qilindi');txPoll()}
 let isAdm=false,drvT=null,drvOn=false,seen=new Set(),skipped=new Set(),actx=null;
 function beep(){try{const c=actx||(actx=new(window.AudioContext||window.webkitAudioContext)());const o=c.createOscillator();o.connect(c.destination);o.frequency.value=880;o.start();setTimeout(()=>o.stop(),300)}catch(x){}}
 function adminBox(){const o0=$('adm');if(o0)o0.remove();const d=document.createElement('div');d.id='adm';d.innerHTML=`<h3 style="margin-top:28px">Kod yaratish (admin)</h3><select id="ak"><option value="seller">Sotuvchi</option><option value="driver">Taksi</option></select><button class="btn g" onclick="genCode()">Yaratish</button><div id="ar"></div><div id="al"></div><h3>Do'konlar (admin)</h3><button class="btn l" onclick="admShops()">Do'konlar ro'yxati</button><div id="asl"></div>`;$('cab').appendChild(d);listCodes()}
@@ -453,7 +453,7 @@ function isOpen(h){const m=/(\d{1,2}):(\d{2})\s*[-–]\s*(\d{1,2}):(\d{2})/.exec
   if(a==b)return true;return a<b?(n>=a&&n<b):(n>=a||n<b)}
 setInterval(()=>drawMarkers(),300000);
 async function admShops(){const {data,error}=await sb.rpc('admin_list_shops');if(error)return toast(error.message);
-  $('asl').innerHTML=(data||[]).map(s=>`<div class="card" style="flex-wrap:wrap"><div><b>${e(s.name)}</b><div class="sm">${e(s.owner_email||'')} · ${s.products} ta mahsulot${s.hidden?' · to\'xtatilgan':''}</div></div><button class="btn l" onclick="admHide('${s.id}',${!s.hidden})">${s.hidden?'Tiklash':'To\'xtatish'}</button><button class="btn l" onclick="admDel('${s.id}')">O'chirish</button></div>`).join('')||'<p class="sm">Do\'konlar yo\'q.</p>'}
+  $('asl').innerHTML=(data||[]).map(s=>`<div class="card" style="flex-wrap:wrap;gap:8px"><div style="flex:1 1 100%;min-width:0;overflow-wrap:anywhere"><b>${e(s.name)}</b><div class="sm">${e(s.owner_email||'')} · ${s.products} ta mahsulot${s.hidden?' · to\'xtatilgan':''}</div></div><button class="btn l" style="flex:1;margin:0;background:#fff;border:1px solid #0003" onclick="admHide('${s.id}',${!s.hidden})">${s.hidden?'Tiklash':'To\'xtatish'}</button><button class="btn l" style="flex:1;margin:0;background:#fff;border:1px solid #0003" onclick="admDel('${s.id}')">O'chirish</button></div>`).join('')||'<p class="sm">Do\'konlar yo\'q.</p>'}
 async function admHide(id,h){const {error}=await sb.rpc('admin_set_hidden',{p_shop:id,p_hidden:h});if(error)return toast(error.message);await loadData();admShops()}
 async function admDel(id){if(!confirm('Do\'kon va uning mahsulotlari butunlay o\'chirilsinmi?'))return;const {error}=await sb.rpc('admin_delete_shop',{p_shop:id});if(error)return toast(error.message);await loadData();admShops()}
 function aboutSheet(){sheet(`<h2>Ilova haqida</h2>
