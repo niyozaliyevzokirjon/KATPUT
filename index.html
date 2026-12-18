@@ -413,7 +413,7 @@ async function renderSel(c){
   else if(k=='c')h=cmpHtml();
   else{h=await profileHtml();tc.x=h}
   if(sTab!=k)return;
-  setContent(c,h,'s'+k);stabSet(SEL,'selTab',k)}
+  setContent(c,h,'s'+k);stabSet(SEL,'selTab',k);if(k=='x'&&isAdm&&!$('adm'))adminBox()}
 function settingsHtml(){
   const v=k=>e(myShop?.[k]);
   const opts=cats.map(x=>`<option value="${x.id}" ${myShop?.category_id==x.id?'selected':''}>${e(x.name)}</option>`).join('');
@@ -471,7 +471,7 @@ function aboutSheet(){sheet(`<h2>Ilova haqida</h2>
 loadData();boot();navI();
 </script><style>body.c3 .pg{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}body.c3 .pg .pc,body.c3 .pg .card{padding:5px;font-size:13px}.pg .card{display:block;margin:0;min-width:0;overflow-wrap:anywhere}.pg .card img,.pg .card .ph{width:100%;height:auto;aspect-ratio:1;display:block;margin-bottom:6px}.colb{display:flex;margin:8px 0 0 auto;width:42px;height:42px;align-items:center;justify-content:center;border:0;border-radius:12px;background:#fff;color:var(--g);box-shadow:0 1px 4px #0003}.colb .i2,body.c3 .colb .i3{display:block}.colb .i3,body.c3 .colb .i2{display:none}
 .mo{position:fixed;inset:0;z-index:1500;background:#f7f1e1;overflow-y:auto;padding:12px 12px calc(90px + env(safe-area-inset-bottom))}
-.mo .pc.sel{outline:3px solid #1f5c2e}.mo .foot{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));display:flex;gap:8px}.mo .foot button{flex:1}
+.mo .pc.sel{outline:3px solid #1f5c2e}.mo .foot{position:fixed;left:0;right:0;bottom:0;display:flex;gap:8px;padding:10px 12px calc(12px + env(safe-area-inset-bottom));background:#f7f1e1;border-top:1px solid #0002;z-index:2}.mo .foot button{flex:1;margin:0}.mo .foot .btn.l{background:#fff;border:1px solid #0003}
 #pick{position:fixed;inset:0;z-index:2500;background:#0008;display:flex;align-items:flex-end}#pick div{background:#fff;width:100%;padding:14px;border-radius:16px 16px 0 0}#pick button{display:block;width:100%;margin:6px 0}
 #toast{z-index:3000!important}</style><script>
 const COLB='<button type="button" class="colb" onclick="togCol()" aria-label="Ustunlar sonini almashtirish"><svg class="i2" width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="3" width="5" height="5" rx="1.2"/><rect x="3" y="9.5" width="5" height="5" rx="1.2"/><rect x="3" y="16" width="5" height="5" rx="1.2"/><rect x="9.5" y="3" width="5" height="5" rx="1.2"/><rect x="9.5" y="9.5" width="5" height="5" rx="1.2"/><rect x="9.5" y="16" width="5" height="5" rx="1.2"/><rect x="16" y="3" width="5" height="5" rx="1.2"/><rect x="16" y="9.5" width="5" height="5" rx="1.2"/><rect x="16" y="16" width="5" height="5" rx="1.2"/></svg><svg class="i3" width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg></button>';
@@ -479,7 +479,7 @@ function togCol(){const t=document.body.classList.toggle('c3');try{localStorage.
 try{if(localStorage.getItem('kc')=='3')document.body.classList.add('c3')}catch(x){}
 function filtS(q){q=q.trim().toLowerCase();document.querySelectorAll('#sg .pc').forEach(c=>c.style.display=c.dataset.n.includes(q)?'':'none')}
 document.addEventListener('click',ev=>{const f=ev.target;if(f.type!=='file'||f.dataset.go)return;ev.preventDefault();
-  const d=document.createElement('div');d.id='pick';d.innerHTML='<div><button class="btn g" data-c="1">📷 Kamera</button><button class="btn g" data-c="0">🖼 Galereya</button><button class="btn l">Bekor qilish</button></div>';
+  const d=document.createElement('div');d.id='pick';d.innerHTML='<div><button class="btn g" data-c="1"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-5px;margin-right:8px;pointer-events:none" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 011 1v10a1 1 0 01-1 1H4a1 1 0 01-1-1V9a1 1 0 011-1z"/><circle cx="12" cy="13" r="3.5"/></svg>Kamera</button><button class="btn g" data-c="0"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-5px;margin-right:8px;pointer-events:none" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="8.5" cy="9.5" r="1.6"/><path d="M21 16l-5-5-9 9"/></svg>Galereya</button><button class="btn l">Bekor qilish</button></div>';
   d.onclick=x=>{const c=x.target.dataset.c;if(x.target!==d&&x.target.tagName!='BUTTON')return;d.remove();if(c===undefined)return;
     if(c=='1')f.setAttribute('capture','environment');else f.removeAttribute('capture');f.dataset.go=1;f.click();delete f.dataset.go};
   document.body.appendChild(d)},true);
