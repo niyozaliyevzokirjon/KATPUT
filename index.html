@@ -101,6 +101,7 @@ h2{color:var(--g);margin:6px 0 8px}h3{color:var(--g);margin:16px 0 4px;font-size
 <button id="tbtn" class="btn" onclick="tmOpen()">Taksi chaqirish</button>
 <div id="ts"></div>
 <div id="tm"></div>
+<div id="lp"><div id="lpm"></div><div id="lpd"></div><svg id="lpp" width="40" height="52" viewBox="0 0 40 52"><path d="M20 51C20 51 3 31 3 19a17 17 0 0 1 34 0c0 12-17 32-17 32z" fill="#E8590C" stroke="#fff" stroke-width="3"/><circle cx="20" cy="19" r="6.5" fill="#fff"/></svg><div id="lpt">Xaritani suring: pin do'koningiz turgan joyga kelsin</div><button id="lpl" class="fab" onclick="lpTiles(lpK=='sat'?'std':'sat')" aria-label="Sun'iy yo'ldosh qatlami"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/></svg></button><button id="lpg" class="fab" onclick="lpGo()" aria-label="Mening joyim"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg></button><div id="lpb"><button class="btn l" onclick="lpNo()">Bekor qilish</button><button class="btn g" onclick="lpOk()">Tasdiqlash</button></div></div>
 <div id="stab"></div>
 <button id="bk" class="btn g" onclick="backSel()">Sotuvchi oynasiga qaytish</button>
 
@@ -195,7 +196,7 @@ async function renderCab0(){
   if(r.error)r=await sb.from('profiles').select('role').eq('id',user.id).maybeSingle();
   const pf=r.data||{},role=pf.role||'buyer';isAdm=!!pf.is_admin;
   if(role=='driver'){renderDrv(c,pf);return}
-  if(role!='seller'){c.innerHTML=`<div id="inst"></div><h2>Kabinet</h2><p class="sm">${e(user.email)}</p><p style="margin:10px 0">Sotuvchi bo'lish uchun kodingizni kiriting.</p><input id="cd" placeholder="Sotuvchi kodi"><button class="btn g" onclick="redeem()">Tasdiqlash</button><button class="btn l" onclick="out()">Chiqish</button>`;return}
+  if(role!='seller'){c.innerHTML=`<div id="inst"></div><h2>Kabinet</h2><p class="sm">${e(user.email)}</p><p style="margin:10px 0">Sotuvchi bo'lish uchun kodingizni kiriting.</p><input id="cd" placeholder="Sotuvchi kodi"><button class="btn g" onclick="redeem()">Tasdiqlash</button>${emailBox()}<button class="btn l" onclick="out()">Chiqish</button>`;return}
   isSel=true;await renderSel(c);
 }
 async function auth(reg){
@@ -213,7 +214,7 @@ async function redeem(){
   toast('Siz endi sotuvchisiz');renderCab();
 }
 async function out(){await sb.auth.signOut();recov=false;renderCab();setTimeout(()=>map.invalidateSize(),300)}
-function getLoc(){navigator.geolocation.getCurrentPosition(p=>{ml=p.coords.latitude;mg=p.coords.longitude;$('ls').textContent='Joylashuv olindi'},()=>toast('Joylashuvga ruxsat bering'),{enableHighAccuracy:true})}
+function getLoc(){pickLoc(ml,mg,(la,ln)=>{ml=la;mg=ln;$('ls').textContent='Joylashuv belgilandi'})}
 async function saveShop(){
   const name=$('sn').value.trim(),cat=$('sc').value;
   if(!name||!cat)return toast('Nom va kategoriyani kiriting');
@@ -294,7 +295,7 @@ let drvPf={};
 function drvTab(k){dTab=k;renderDrv($('cab'),drvPf)}
 function renderDrv(c,pf){isDrv=true;drvPf=pf;let h='';
   if(dTab=='m')h=`<h2>Profil</h2><p class="sm">Bu ma'lumotlar mijozga ko'rinadi.</p><input id="dn" placeholder="Ismingiz" value="${e(pf.driver_name)}"><input id="dp" type="tel" placeholder="Telefon (+998...)" value="${e(pf.driver_phone)}"><input id="dc" placeholder="Mashina (Nexia, oq, 01A123BC)" value="${e(pf.driver_car)}"><button class="btn g" onclick="saveDrv()">Saqlash</button>`;
-  else if(dTab=='x')h=`<h2>Sozlamalar</h2><p class="sm">${e(user.email)}</p><h3>Parolni almashtirish</h3>${pwf('np','Yangi parol')}<button class="btn l" onclick="savePw()">Almashtirish</button><p style="margin-top:14px"><a href="#" onclick="aboutSheet();return false" style="color:var(--g)">Ilova haqida va maxfiylik</a></p><button class="btn l" style="margin-top:24px;display:block" onclick="out()">Chiqish</button>`;
+  else if(dTab=='x')h=`<h2>Sozlamalar</h2><p class="sm">${e(user.email)}</p><h3>Parolni almashtirish</h3>${pwf('np','Yangi parol')}<button class="btn l" onclick="savePw()">Almashtirish</button>${emailBox()}<p style="margin-top:14px"><a href="#" onclick="aboutSheet();return false" style="color:var(--g)">Ilova haqida va maxfiylik</a></p><button class="btn l" style="margin-top:24px;display:block" onclick="out()">Chiqish</button>`;
   else h=`<h2>${dTab=='q'?'Jarayonda':'Buyurtmalar'}</h2>`+(dTab=='o'?`<button id="dt" class="btn${drvOn?'':' l'}" onclick="togDrv()">${drvOn?'Ishdaman':'Dam olyapman'}</button>`:'')+(dTab=='q'?'<div id="dmap" style="display:none;height:240px;border-radius:14px;margin:10px 0"></div>':'')+'<div id="dl"><p class="sm">Yuklanmoqda...</p></div>';
   setContent(c,h,'d'+dTab);stabSet(DRV,'drvTab',dTab);
   if(dTab=='o'||dTab=='q')drvPoll()}
@@ -336,6 +337,29 @@ function stabSet(items,fn,act){const st=$('stab'),sig=items.map(x=>x[0]).join(''
   if(st.dataset.sig!=sig){st.dataset.sig=sig;st.innerHTML='<i></i>'+items.map(([k,t,ic])=>`<button data-k="${k}" onclick="${fn}('${k}')">${ico(ic)}<span>${t}</span></button>`).join('')}
   st.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.k==act));
   const i=st.querySelector('i');i.style.width=100/items.length+'%';i.style.transform='translateX('+items.findIndex(x=>x[0]==act)*100+'%)'}
+
+let lpMap=null,lpCb=null,lpTL=null,lpK='std';
+function lpTiles(k){if(lpTL)lpMap.removeLayer(lpTL);lpTL=L.tileLayer(TS[k][0],TS[k][1]).addTo(lpMap);lpK=k;$('lpl').classList.toggle('on',k=='sat')}
+function pickLoc(lat,lng,cb){closeSheet();lpCb=cb;$('lp').classList.add('on');
+  const has=lat!=null&&lng!=null;
+  if(!lpMap)lpMap=L.map('lpm',{zoomControl:false,attributionControl:false});
+  lpMap.setView(has?[lat,lng]:[40.326658,71.323379],has?18:16);lpTiles(tk0);
+  setTimeout(()=>lpMap.invalidateSize(),60)}
+function lpGo(){navigator.geolocation.getCurrentPosition(p=>lpMap.setView([p.coords.latitude,p.coords.longitude],18),()=>toast('Joylashuvga ruxsat bering'),{enableHighAccuracy:true,timeout:15000})}
+function lpOk(){const c=lpMap.getCenter(),f=lpCb;lpCb=null;$('lp').classList.remove('on');if(f)f(+c.lat.toFixed(6),+c.lng.toFixed(6))}
+function lpNo(){lpCb=null;$('lp').classList.remove('on')}
+const emailBox=()=>`<h3>Pochta</h3><p class="sm">Hozirgi pochta: ${e(user.email)}</p><input id="ne" type="email" inputmode="email" placeholder="Yangi pochta"><input id="ne2" type="email" inputmode="email" placeholder="Yangi pochtani qayta kiriting"><button class="btn l" onclick="saveEmail()">Pochtani almashtirish</button>`;
+async function saveEmail(){const a=$('ne').value.trim().toLowerCase(),b=$('ne2').value.trim().toLowerCase();
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(a))return toast('Pochtani to\'g\'ri kiriting');
+  if(a!=b)return toast('Ikkala pochta bir xil emas');
+  if(a==(user.email||'').toLowerCase())return toast('Bu sizning hozirgi pochtangiz');
+  const {error}=await sb.rpc('change_my_email',{new_email:a});
+  if(error)return toast(/email_taken/.test(error.message)?'Bu pochta band':'Pochtani almashtirib bo\'lmadi');
+  try{await sb.auth.refreshSession()}catch(x){}
+  user=(await sb.auth.getSession()).data.session?.user||{...user,email:a};
+  if(user.email!=a)user={...user,email:a};
+  for(const k in tc)delete tc[k];
+  toast('Pochta almashtirildi');renderCab()}
 function sheet(h){$('tm').innerHTML='<div>'+h+'</div>';$('tm').classList.add('on')}
 function closeSheet(){$('tm').classList.remove('on')}
 $('tm').addEventListener('click',ev=>{if(ev.target===$('tm'))closeSheet()});
@@ -390,7 +414,7 @@ async function profileHtml(){const m=myShop,cat=cats.find(x=>x.id==m.category_id
 ${m.hidden?'<div class="card" style="background:#fde8dc;display:block">Do\'koningiz vaqtincha to\'xtatilgan va xaridorlarga ko\'rinmaydi. Ma\'lumot uchun admin bilan bog\'laning.</div>':''}${await statsCard()}
 <button class="btn l" id="edb" onclick="togEd()">${document.body.classList.contains('ed')?'Tayyor':'Ma\'lumotlarni sozlash'}</button>
 ${row('name','Nom',m.name)}${row('cat','Biznes turi',cat?cat.name:'')}${row('loc','Joylashuv',m.lat!=null?'Xaritada belgilangan':'')}${row('phone','Telefon',m.phone)}${row('tg','Telegram',m.telegram)}${row('hours','Ish vaqti',m.hours)}
-<h3>Parol</h3>${pwf('np','Yangi parol')}<button class="btn l" onclick="savePw()">Almashtirish</button><p style="margin-top:14px"><a href="#" onclick="aboutSheet();return false" style="color:var(--g)">Ilova haqida va maxfiylik</a></p>
+<h3>Parol</h3>${pwf('np','Yangi parol')}<button class="btn l" onclick="savePw()">Almashtirish</button>${emailBox()}<p style="margin-top:14px"><a href="#" onclick="aboutSheet();return false" style="color:var(--g)">Ilova haqida va maxfiylik</a></p>
 <button class="btn l" style="margin-top:24px;display:block" onclick="out()">Chiqish</button>`}
 function togEd(){const on=document.body.classList.toggle('ed');$('edb').textContent=on?'Tayyor':'Ma\'lumotlarni sozlash'}
 async function newPhoto(inp){const f=inp.files[0];if(!f)return;toast('Yuklanmoqda...');try{await updShop({photo_url:await up(f)})}catch(x){toast('Rasm yuklanmadi')}}
@@ -399,7 +423,7 @@ function editRow(k){if(!document.body.classList.contains('ed'))return;const m=my
   if(k=='name')h=`<h2>Nom</h2><input id="ev" value="${v('name')}"><button class="btn g" onclick="svRow('name')">Saqlash</button>`;
   else if(k=='cat')h='<h2>Biznes turi</h2>'+cats.map(x=>`<div class="cat ${m.category_id==x.id?'on':''}" onclick="updShop({category_id:${x.id}})">${e(x.name)}</div>`).join('');
   else if(k=='address')h=`<h2>Manzil</h2><input id="ev" value="${v('address')}"><button class="btn g" onclick="svRow('address')">Saqlash</button>`;
-  else if(k=='loc')h=`<h2>Joylashuv</h2><p class="sm">Do'koningizda turib tugmani bosing.</p><button class="btn g" onclick="gl((la,ln)=>updShop({lat:la,lng:ln}))">Joylashuvimni belgilash</button>`;
+  else if(k=='loc')return pickLoc(m.lat,m.lng,(la,ln)=>updShop({lat:la,lng:ln}));
   else if(k=='phone'){const d=(m.phone||'').replace('+998','');h=`<h2>Telefon</h2><div class="ph9"><span>+998</span><input id="ev" type="tel" inputmode="numeric" maxlength="9" value="${e(d)}" oninput="this.value=this.value.replace(/\\D/g,'');$('svb').disabled=this.value.length!=9"></div><button id="svb" class="btn g" ${d.length==9?'':'disabled'} onclick="svRow('phone')">Saqlash</button>`}
   else if(k=='tg')h=`<h2>Telegram</h2><div class="ph9"><span>@</span><input id="ev" value="${e((m.telegram||'').replace('@',''))}"></div><button class="btn g" onclick="svRow('tg')">Saqlash</button>`;
   else if(k=='hours'){const [a,b]=(m.hours||'').split('-');h=`<h2>Ish vaqti</h2><p class="sm">Dan</p><input id="ev" type="time" value="${e((a||'08:00').trim())}"><p class="sm">Gacha</p><input id="ev2" type="time" value="${e((b||'20:00').trim())}"><button class="btn g" onclick="svRow('hours')">Saqlash</button>`}
@@ -411,14 +435,14 @@ function wizRender(){const c=$('cab'),s=W.s;let h='';
   if(s==0)h=`<h2>Do'koningiz nomi</h2><input id="w0" placeholder="Masalan: Anvar non do'koni" value="${e(W.name||'')}"><button class="btn g" onclick="wizNext()">Keyingi</button>`;
   else if(s==1)h='<h2>Biznes turi</h2>'+cats.map(x=>`<div class="cat ${W.c==x.id?'on':''}" onclick="W.c=${x.id};wizNext()">${e(x.name)}</div>`).join('');
   else if(s==2)h=`<h2>Telefon raqam</h2><div class="ph9"><span>+998</span><input id="w2" type="tel" inputmode="numeric" maxlength="9" placeholder="90 123 45 67" value="${e((W.phone||'').slice(4))}" oninput="this.value=this.value.replace(/\\D/g,'');$('wn').disabled=this.value.length!=9"></div><button id="wn" class="btn g" ${(W.phone||'').length==13?'':'disabled'} onclick="wizNext()">Keyingi</button>`;
-  else if(s==3)h=`<h2>Joylashuv</h2><p class="sm">Do'koningizda turib tugmani bosing.</p><button class="btn l" onclick="wizLoc()">Joylashuvimni belgilash</button><p class="sm">${ml!=null?'Joylashuv belgilandi':''}</p><button class="btn g" ${ml!=null?'':'disabled'} onclick="wizNext()">Keyingi</button>`;
+  else if(s==3)h=`<h2>Joylashuv</h2><p class="sm">Xaritadan do'koningiz turgan joyni tanlang.</p><button class="btn l" onclick="wizLoc()">Xaritadan belgilash</button><p class="sm">${ml!=null?'Joylashuv belgilandi':''}</p><button class="btn g" ${ml!=null?'':'disabled'} onclick="wizNext()">Keyingi</button>`;
   else h=`<h2>Do'kon rasmi</h2><p class="sm">Ixtiyoriy, keyin ham qo'shsa bo'ladi.</p><label class="phu" id="wpv" style="margin:8px 0"><span class="pl">+</span><input id="w4" type="file" accept="image/*" hidden onchange="prev(this,'wpv')"></label><button class="btn g" onclick="wizDone()">Do'konni yaratish</button>`;
   c.innerHTML=`<div class="fi"><p class="sm">${s+1} / 5</p>${h}${s>0?'<button class="btn l" onclick="W.s--;wizRender()">Orqaga</button>':''}<button class="btn l" style="display:block;margin-top:20px" onclick="out()">Chiqish</button></div>`;c._h=null;c._k=null}
 function wizNext(){const s=W.s;
   if(s==0){const v=$('w0').value.trim();if(!v)return toast('Nomni kiriting');W.name=v}
   if(s==2)W.phone='+998'+$('w2').value;
   W.s++;wizRender()}
-function wizLoc(){gl((la,ln)=>{ml=la;mg=ln;wizRender()})}
+function wizLoc(){pickLoc(ml,mg,(la,ln)=>{ml=la;mg=ln;wizRender()})}
 async function wizDone(){toast('Yaratilmoqda...');
   try{let ph=null;const f=$('w4').files[0];if(f)ph=await up(f);
     const r=await sb.from('shops').insert({owner_id:user.id,name:W.name,category_id:W.c,phone:W.phone,lat:ml,lng:mg,photo_url:ph});if(r.error)throw r.error;
@@ -447,7 +471,7 @@ function settingsHtml(){
   <input id="sn" placeholder="Do'kon yoki xizmat nomi" value="${v('name')}"><select id="sc"><option value="">Kategoriya tanlang</option>${opts}</select>
   <input id="sp" type="tel" placeholder="Telefon (+998...)" value="${v('phone')}">
   <input id="st" placeholder="Telegram (@nom)" value="${v('telegram')}"><input id="sh" placeholder="Ish vaqti (8:00-20:00)" value="${v('hours')}">
-  <button class="btn l" onclick="getLoc()">Joylashuvimni belgilash</button><span class="sm" id="ls">${ml!=null?'Joylashuv belgilangan':'Do\'konda turib bosing'}</span>
+  <button class="btn l" onclick="getLoc()">Xaritadan belgilash</button><span class="sm" id="ls">${ml!=null?'Joylashuv belgilangan':'Xaritadan tanlang'}</span>
   <p class="sm" style="margin-top:8px">Do'kon rasmi</p><input id="sf" type="file" accept="image/*">
   <button class="btn g" onclick="saveShop()">Saqlash</button>
   <h3>Parolni almashtirish</h3>${pwf('np','Yangi parol')}<button class="btn l" onclick="savePw()">Almashtirish</button>
@@ -499,7 +523,7 @@ loadData();boot();navI();
 .mo{position:fixed;inset:0;z-index:1500;background:#f7f1e1;overflow-y:auto;padding:12px 12px calc(90px + env(safe-area-inset-bottom))}
 .mo .pc.sel{outline:3px solid #1f5c2e}.mo .foot{position:fixed;left:0;right:0;bottom:0;display:flex;gap:8px;padding:10px 12px calc(12px + env(safe-area-inset-bottom));background:#f7f1e1;border-top:1px solid #0002;z-index:2}.mo .foot button{flex:1;margin:0}.mo .foot .btn.l{background:#fff;border:1px solid #0003}
 #pick{position:fixed;inset:0;z-index:2500;background:#0008;display:flex;align-items:flex-end}#pick div{background:#fff;width:100%;padding:14px;border-radius:16px 16px 0 0}#pick button{display:block;width:100%;margin:6px 0}
-#toast{z-index:3000!important}</style><script>
+#toast{z-index:3000!important}#lp{display:none;position:fixed;inset:0;z-index:2600;background:#0d0d12}#lp.on{display:block}#lpm{position:absolute;inset:0}#lpp{position:absolute;left:50%;top:50%;transform:translate(-50%,-100%);z-index:1000;pointer-events:none;filter:drop-shadow(0 3px 3px #0005)}#lpd{position:absolute;left:50%;top:50%;width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;background:#0006;z-index:999;pointer-events:none}#lpt{position:absolute;left:12px;right:12px;top:calc(12px + env(safe-area-inset-top,0px));z-index:1001;background:var(--c);border-radius:14px;padding:10px 14px;box-shadow:0 2px 8px #0004;font-size:14px}#lpb{position:absolute;left:0;right:0;bottom:0;z-index:1001;display:flex;gap:8px;padding:10px 12px calc(12px + env(safe-area-inset-bottom,0px));background:var(--c);border-top:1px solid #0002}#lpb .btn{flex:1;margin:0;text-align:center}#lpg,#lpl{position:absolute;right:12px;z-index:1001}#lpg{bottom:calc(84px + env(safe-area-inset-bottom,0px))}#lpl{bottom:calc(138px + env(safe-area-inset-bottom,0px))}</style><script>
 const COLB='<button type="button" class="colb" onclick="togCol()" aria-label="Ustunlar sonini almashtirish"><svg class="i2" width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="3" width="5" height="5" rx="1.2"/><rect x="3" y="9.5" width="5" height="5" rx="1.2"/><rect x="3" y="16" width="5" height="5" rx="1.2"/><rect x="9.5" y="3" width="5" height="5" rx="1.2"/><rect x="9.5" y="9.5" width="5" height="5" rx="1.2"/><rect x="9.5" y="16" width="5" height="5" rx="1.2"/><rect x="16" y="3" width="5" height="5" rx="1.2"/><rect x="16" y="9.5" width="5" height="5" rx="1.2"/><rect x="16" y="16" width="5" height="5" rx="1.2"/></svg><svg class="i3" width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg></button>';
 function togCol(){const t=document.body.classList.toggle('c3');try{localStorage.setItem('kc',t?3:2)}catch(x){}}
 try{if(localStorage.getItem('kc')=='3')document.body.classList.add('c3')}catch(x){}
