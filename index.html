@@ -374,7 +374,7 @@ function newProdHtml(){tplPhoto=null;return `<h2>Yangi mahsulot</h2><button clas
 ${segH('nu','dona')}<label class="ck"><input type="checkbox" id="ndl">Yetkazib berish bor</label><label class="ck"><input type="checkbox" id="ndc">Chegirma bor</label>${isAdm?'<label class="ck"><input type="checkbox" id="stp">Shablon sifatida saqlash (admin)</label>':''}<button class="btn" onclick="addProd()">Qo'shish</button>`}
 function tplSearch(){clearTimeout(ttm);ttm=setTimeout(async()=>{const q=$('tsq').value.trim(),r=$('tres');if(!q){r.innerHTML='';return}
   const {data}=await sb.from('product_templates').select('*').ilike('name','%'+q+'%').limit(8);TPL=data||[];
-  r.innerHTML=TPL.map(t=>`<div class="card" onclick="pickTpl('${t.id}')">${t.photo_url?`<img loading="lazy" src="${e(t.photo_url)}" alt="">`:'<div class="ph"></div>'}<div><b>${e(t.name)}</b><div class="sm">${t.unit}</div></div></div>`).join('')||'<p class="sm">Shablon topilmadi, o\'zingiz kiriting.</p>'},250)}
+  r.innerHTML=TPL.map(t=>`<div class="card" onclick="pickTpl('${t.id}')">${t.photo_url?`<img loading="lazy" src="${e(t.photo_url)}" alt="">`:'<div class="ph"></div>'}<div><b>${e(t.name)}</b><div class="sm">${t.unit}</div></div>${tdelBtn(t.id,'margin-left:auto')}</div>`).join('')||'<p class="sm">Shablon topilmadi, o\'zingiz kiriting.</p>'},250)}
 function pickTpl(id){const t=TPL.find(x=>x.id==id);if(!t)return;$('pn').value=t.name;setUnit('nu',t.unit);tplPhoto=t.photo_url||null;$('npv').style.backgroundImage=t.photo_url?'url('+t.photo_url+')':'';$('tres').innerHTML='';$('tsq').value='';$('pp').focus()}
 async function addProd(){const name=$('pn').value.trim(),pr=$('pp').value;if(!name||pr==='')return toast('Nom va narxni kiriting');
   toast('Saqlanmoqda...');
@@ -535,10 +535,15 @@ document.addEventListener('click',ev=>{const f=ev.target;if(f.type!=='file'||f.d
   document.body.appendChild(d)},true);
 let MT=[],MS=new Set(),mov;
 function multiClose(){mov.remove()}
+function tdelBtn(id,pos,i){return isAdm?`<button type="button" aria-label="Shablonni o'chirish" onclick="delTpl(event,'${id}',${i===undefined?-1:i})" style="${pos};width:36px;height:36px;flex:none;padding:0;border:0;border-radius:50%;background:#fff;color:#c0392b;box-shadow:0 1px 4px #0004"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/></svg></button>`:''}
+async function delTpl(ev,id,i){ev.stopPropagation();const el=ev.currentTarget.parentNode;if(!confirm("Shablon o'chirilsinmi?"))return;
+  const {data,error}=await sb.from('product_templates').delete().eq('id',id).select('id');
+  if(error||!data.length)return toast("Shablon o'chirilmadi");
+  el.remove();if(i>=0){MS.delete(i);$('mn').textContent='Davom etish ('+MS.size+')'}else TPL=TPL.filter(t=>t.id!=id);toast("Shablon o'chirildi")}
 async function multiOpen(){MS=new Set();MT=[];mov=document.createElement('div');mov.className='mo';mov.innerHTML='<p>Yuklanmoqda...</p>';document.body.appendChild(mov);
   for(let i=0;;i+=1000){const {data,error}=await sb.from('product_templates').select('*').order('name').range(i,i+999);
     if(error){multiClose();return toast('Shablonlar yuklanmadi')}MT=MT.concat(data);if(data.length<1000)break}
-  mov.innerHTML='<input placeholder="Shablon qidirish" oninput="multiFilt(this.value)">'+COLB+'<div class="pg">'+MT.map((t,i)=>`<div class="pc" data-n="${e(t.name.toLowerCase())}" onclick="multiTog(this,${i})">${t.photo_url?`<img class="pi" loading="lazy" src="${e(t.photo_url)}" alt="">`:'<div class="pi"></div>'}<b>${e(t.name)}</b></div>`).join('')+'</div>'+(MT.length?'':'<p class="sm">Hali shablon yo\'q.</p>')+'<div class="foot"><button class="btn l" onclick="multiClose()">Yopish</button><button class="btn g" id="mn" onclick="multiPrices()">Davom etish (0)</button></div>'}
+  mov.innerHTML='<input placeholder="Shablon qidirish" oninput="multiFilt(this.value)">'+COLB+'<div class="pg">'+MT.map((t,i)=>`<div class="pc" style="position:relative" data-n="${e(t.name.toLowerCase())}" onclick="multiTog(this,${i})">${tdelBtn(t.id,'position:absolute;top:12px;right:12px',i)}${t.photo_url?`<img class="pi" loading="lazy" src="${e(t.photo_url)}" alt="">`:'<div class="pi"></div>'}<b>${e(t.name)}</b></div>`).join('')+'</div>'+(MT.length?'':'<p class="sm">Hali shablon yo\'q.</p>')+'<div class="foot"><button class="btn l" onclick="multiClose()">Yopish</button><button class="btn g" id="mn" onclick="multiPrices()">Davom etish (0)</button></div>'}
 function multiFilt(q){q=q.trim().toLowerCase();mov.querySelectorAll('.pc').forEach(c=>c.style.display=c.dataset.n.includes(q)?'':'none')}
 function multiTog(el,i){if(el.classList.toggle('sel'))MS.add(i);else MS.delete(i);$('mn').textContent='Davom etish ('+MS.size+')'}
 function multiPrices(){if(!MS.size)return toast('Mahsulot tanlang');
