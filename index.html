@@ -243,19 +243,22 @@ function tk(){try{let t=localStorage.getItem('kt');if(!t){t=crypto.randomUUID();
 function locate(cb,eb){navigator.geolocation.getCurrentPosition(p=>{const ll=[p.coords.latitude,p.coords.longitude];if(me)me.remove();
   me=L.layerGroup([L.circle(ll,{radius:p.coords.accuracy,color:'#1a73e8',weight:1,fillOpacity:.1}),L.circleMarker(ll,{radius:8,color:'#fff',weight:3,fillColor:'#1a73e8',fillOpacity:1})]).addTo(map);
   map.setView(ll,17);if(cb)cb(ll)},()=>{toast('Joylashuvga ruxsat bering');if(eb)eb()},{enableHighAccuracy:true,timeout:15000})}
-function tmOpen(){$('tm').innerHTML=`<div><h2>Taksi chaqirish</h2><p class="sm">Haydovchi siz bilan bog'lanishi uchun telefon raqamingizni kiriting. Raqamingiz va joyingiz faqat buyurtmani qabul qilgan haydovchiga ko'rinadi.</p>
+function tmOpen(){dest=null;$('tm').innerHTML=`<div><h2>Taksi chaqirish</h2><p class="sm">Haydovchi siz bilan bog'lanishi uchun telefon raqamingizni kiriting. Raqamingiz va joyingiz faqat buyurtmani qabul qilgan haydovchiga ko'rinadi.</p>
 <div class="ph9"><span>+998</span><input id="tp" type="tel" inputmode="numeric" maxlength="9" placeholder="90 123 45 67" oninput="this.value=this.value.replace(/\\D/g,'');$('ob').disabled=this.value.length!=9"></div>
+<button class="btn l" onclick="pickDest()">Boradigan joyni tanlash (ixtiyoriy)</button><p class="sm" id="est"></p>
 <button id="ob" class="btn" disabled onclick="order()">Buyurtma berish</button><button class="btn l" onclick="$('tm').classList.remove('on')">Bekor qilish</button></div>`;$('tm').classList.add('on')}
 function order(){const ph='+998'+$('tp').value;$('ob').disabled=true;
   locate(async ll=>{const {error}=await sb.rpc('create_taxi_order',{p_token:tk(),p_phone:ph,p_lat:ll[0],p_lng:ll[1]});
     if(error){toast(error.message);$('ob').disabled=false;return}
+    if(dest){const r=await sb.rpc('taxi_set_dest',{p_token:tk(),p_lat:dest[0],p_lng:dest[1]});if(r.error)toast('Boradigan joy saqlanmadi')}
     $('tm').classList.remove('on');txPoll()},()=>{$('ob').disabled=false})}
 async function txPoll(){clearTimeout(pollT);if(mode!='taxi'&&!document.body.classList.contains('ord'))return;
   const {data}=await sb.rpc('taxi_status',{p_token:tk()}),o=data&&data[0],b=$('ts'),was=document.body.classList.contains('ord');
-  if(!o||!['new','accepted'].includes(o.status)){clearLive();b.style.display='none';b._h=null;document.body.classList.remove('ord');if(was&&o&&o.status=='expired')toast('Haydovchi topilmadi. Qayta urinib ko\'ring');return}
+  if(!o||!['new','accepted'].includes(o.status)){clearLive();b.style.display='none';b._h=null;document.body.classList.remove('ord');if(was)tripDone();if(was&&o&&o.status=='expired')toast('Haydovchi topilmadi. Qayta urinib ko\'ring');return}
   document.body.classList.add('ord');b.style.display='block';
   let hh=(o.status=='new'?'<b>Haydovchi qidirilmoqda...</b><p class="sm">Buyurtmangiz haydovchilarga yuborildi.</p>':`<b>Haydovchi qabul qildi</b><p>${e(o.driver_name||'')} ${e(o.driver_car||'')}</p>${o.driver_phone?`<a class="btn g" href="tel:${e(o.driver_phone)}">Qo'ng'iroq qilish</a>`:''}`)+'<button class="btn l" onclick="cancelOrd()">Buyurtmani bekor qilish</button>';
   if(o.status=='accepted'){const t=await liveStep();if(t)hh=hh.replace('<button','<p class="sm"><b>'+t+'</b></p><button')}else clearLive();
+  const tr=(await sb.rpc('taxi_trip_client',{p_token:tk()})).data;if(tr)hh=hh.replace('<button','<p>'+tripTxt(tr)+'</p><button');
   if(b._h!==hh){b.innerHTML=hh;b._h=hh}
   pollT=setTimeout(txPoll,5000)}
 const gp=()=>new Promise(r=>navigator.geolocation.getCurrentPosition(p=>r([p.coords.latitude,p.coords.longitude]),()=>r(null),{enableHighAccuracy:true,timeout:8000,maximumAge:4000}));
@@ -284,9 +287,27 @@ async function drvLive(mine){const el=$('dmap');if(!el)return;
   if(ll){dmk.me?dmk.me.setLatLng(ll):(dmk.me=L.marker(ll,{icon:carIc}).addTo(dm));pts.push(ll)}
   if(!dm._fit&&pts.length){dm._fit=true;dm.fitBounds(pts,{padding:[40,40],maxZoom:17})}}
 async function cancelOrd(){const {error}=await sb.rpc('cancel_taxi_order',{p_token:tk()});if(error)return toast('Bekor qilinmadi. Qayta urining');const b=$('ts');b.style.display='none';b._h=null;document.body.classList.remove('ord');toast('Buyurtma bekor qilindi');txPoll()}
+let dest=null,mOn=null,mW=null,mAt=0,wl=null;
+const som=n=>Number(n).toLocaleString('ru-RU')+" so'm";
+const tripTxt=t=>!t?'':t.started?'<b>'+(+t.km).toFixed(2)+' km · '+som(t.price)+'</b>':t.km_est!=null?'Taxminan '+(+t.km_est).toFixed(1)+' km · '+som(t.price_est):'';
+const sumTxt=t=>'Safar yakunlandi: '+(+t.km).toFixed(2)+' km, '+som(t.price);
+const trips=a=>Promise.all(a.map(async o=>(await sb.rpc('taxi_trip_driver',{p_order:String(o.id)})).data));
+async function tripDone(){const t=(await sb.rpc('taxi_trip_client',{p_token:tk()})).data;if(t&&t.ended)alert(sumTxt(t))}
+function pickDest(){$('lpt').dataset.o=$('lpt').dataset.o||$('lpt').innerHTML;$('lpt').textContent='Boradigan joyni belgilang';
+  pickLoc(dest&&dest[0],dest&&dest[1],async(a,b)=>{dest=[a,b];const p=await gp(),t=(await sb.rpc('taxi_get_tariff')).data,x=t&&t[0],el=$('est');if(!el)return;
+    if(!p||!x){el.textContent='Boradigan joy belgilandi';return}const km=hav(p[0],p[1],a,b)*1.3;
+    el.textContent='Taxminan '+km.toFixed(1)+' km · '+som(Math.round((x.base+x.per_km*km)/100)*100)+'. Yakuniy narx taksometr bo\'yicha.'})}
+function meterOn(id){if(mOn==id)return;meterOff();mOn=id;
+  mW=navigator.geolocation.watchPosition(p=>{const c=p.coords;if(c.accuracy>50||Date.now()-mAt<4000)return;mAt=Date.now();sb.rpc('taxi_trip_track',{p_order:String(id),p_lat:c.latitude,p_lng:c.longitude}).then(()=>{})},()=>toast('GPS ishlamayapti'),{enableHighAccuracy:true});lockOn()}
+function lockOn(){if(navigator.wakeLock)navigator.wakeLock.request('screen').then(x=>wl=x,()=>{})}
+document.addEventListener('visibilitychange',()=>{if(mOn&&!document.hidden)lockOn()});
+function meterOff(){if(mW!=null)navigator.geolocation.clearWatch(mW);mW=null;mOn=null;if(wl)wl.release();wl=null}
+async function tripStart(id){const r=await sb.rpc('taxi_trip_start',{p_order:String(id)});if(r.error)return toast('Boshlanmadi. Qayta urining');meterOn(id);drvPoll()}
+async function loadTar(){const x=((await sb.rpc('taxi_get_tariff')).data||[])[0];if(x&&$('tb')){$('tb').value=x.base;$('tkm').value=x.per_km}}
+async function saveTar(){if($('tb').value===''||$('tkm').value==='')return toast('Ikkala narxni yozing');const r=await sb.rpc('taxi_set_tariff',{p_base:+$('tb').value,p_per_km:+$('tkm').value});toast(r.error?'Saqlanmadi':'Tarif saqlandi')}
 let isAdm=false,drvT=null,drvOn=false,seen=new Set(),skipped=new Set(),actx=null;
 function beep(){try{const c=actx||(actx=new(window.AudioContext||window.webkitAudioContext)());const o=c.createOscillator();o.connect(c.destination);o.frequency.value=880;o.start();setTimeout(()=>o.stop(),300)}catch(x){}}
-function adminBox(){const o0=$('adm');if(o0)o0.remove();const d=document.createElement('div');d.id='adm';d.innerHTML=`<h3 style="margin-top:28px">Kod yaratish (admin)</h3><select id="ak"><option value="seller">Sotuvchi</option><option value="driver">Taksi</option></select><button class="btn g" onclick="genCode()">Yaratish</button><div id="ar"></div><div id="al"></div><h3>Do'konlar (admin)</h3><button class="btn l" onclick="admShops()">Do'konlar ro'yxati</button><div id="asl"></div>`;$('cab').appendChild(d);listCodes()}
+function adminBox(){const o0=$('adm');if(o0)o0.remove();const d=document.createElement('div');d.id='adm';d.innerHTML=`<h3 style="margin-top:28px">Kod yaratish (admin)</h3><select id="ak"><option value="seller">Sotuvchi</option><option value="driver">Taksi</option></select><button class="btn g" onclick="genCode()">Yaratish</button><div id="ar"></div><div id="al"></div><h3>Do'konlar (admin)</h3><button class="btn l" onclick="admShops()">Do'konlar ro'yxati</button><div id="asl"></div><h3>Taksi tarifi (so'm)</h3><label>Boshlang'ich haq<input id="tb" type="number" inputmode="numeric"></label><label>1 km narxi<input id="tkm" type="number" inputmode="numeric"></label><button class="btn g" onclick="saveTar()">Saqlash</button>`;$('cab').appendChild(d);listCodes();loadTar()}
 async function genCode(){const {data,error}=await sb.rpc('create_invite_code',{p_kind:$('ak').value});if(error)return toast(error.message);
   $('ar').innerHTML=`<div class="card"><b style="font-size:26px;letter-spacing:.1em">${e(data)}</b><button class="btn l" onclick="cp('${e(data)}')">Nusxalash</button></div>`;listCodes()}
 function cp(t){navigator.clipboard.writeText(t).then(()=>toast('Nusxalandi'),()=>toast(t))}
@@ -304,16 +325,18 @@ function togDrv(){drvOn=!drvOn;if(drvOn)beep();const b=$('dt');b.textContent=drv
 const gm=(la,ln)=>`https://www.google.com/maps?q=${la},${ln}`;
 let drvTok=0;
 async function drvPoll(){clearTimeout(drvT);const dl=$('dl'),tok=++drvTok;if(!dl||!$('cab').classList.contains('on'))return;let h='';
-  if(dTab=='q'){const mine=(await sb.rpc('taxi_my_orders')).data||[];await drvLive(mine);
-    h=mine.map(o=>`<div class="card" style="flex-wrap:wrap"><div><b>Qabul qilingan</b><div class="sm"><a href="https://www.google.com/maps/dir/?api=1&destination=${o.lat},${o.lng}" target="_blank" rel="noopener">Yo\'nalish (Google Maps)</a></div></div><a class="btn" href="tel:${e(o.phone)}">${e(o.phone)}</a><button class="btn l" onclick="doneOrd('${o.id}')">Yakunlash</button></div>`).join('')||'<p class="sm">Qabul qilingan buyurtma yo\'q.</p>'}
+  if(dTab=='q'){const mine=(await sb.rpc('taxi_my_orders')).data||[];await drvLive(mine);const T=await trips(mine);mine.forEach((o,i)=>{if(T[i]&&T[i].started&&!T[i].ended)meterOn(o.id)});
+    h=mine.map((o,i)=>`<div class="card" style="flex-wrap:wrap"><div><b>Qabul qilingan</b><div class="sm"><a href="https://www.google.com/maps/dir/?api=1&destination=${o.lat},${o.lng}" target="_blank" rel="noopener">Yo\'nalish (Google Maps)</a></div></div><a class="btn" href="tel:${e(o.phone)}">${e(o.phone)}</a><div style="width:100%">${tripTxt(T[i])}${T[i]&&T[i].dest_lat!=null?` · <a href="${gm(T[i].dest_lat,T[i].dest_lng)}" target="_blank" rel="noopener">Boradigan joy</a>`:''}</div>${T[i]&&T[i].started?'':`<button class="btn g" onclick="tripStart('${o.id}')">Safarni boshlash</button>`}<button class="btn l" onclick="doneOrd('${o.id}')">Yakunlash</button></div>`).join('')||'<p class="sm">Qabul qilingan buyurtma yo\'q.</p>'}
   else if(drvOn){const nw=((await sb.rpc('taxi_new_orders')).data||[]).filter(o=>!skipped.has(o.id));
-    if(nw.some(o=>!seen.has(o.id))){beep();navigator.vibrate&&navigator.vibrate(300)}nw.forEach(o=>seen.add(o.id));
-    h=nw.map(o=>`<div class="card" style="flex-wrap:wrap"><div><b>Yangi buyurtma</b><div class="sm">${Math.max(0,Math.round((Date.now()-new Date(o.created_at))/60000))} daqiqa oldin · <a href="${gm(o.lat,o.lng)}" target="_blank" rel="noopener">Joyni ko'rish</a></div></div><button class="btn" onclick="accOrd('${o.id}')">Qabul qilish</button><button class="btn l" onclick="skipOrd('${o.id}')">O'tkazib yuborish</button></div>`).join('')||'<p class="sm">Yangi buyurtma yo\'q. Kutilmoqda...</p>'}
+    if(nw.some(o=>!seen.has(o.id))){beep();navigator.vibrate&&navigator.vibrate(300)}nw.forEach(o=>seen.add(o.id));const T=await trips(nw);
+    h=nw.map((o,i)=>`<div class="card" style="flex-wrap:wrap"><div><b>Yangi buyurtma</b><div class="sm">${Math.max(0,Math.round((Date.now()-new Date(o.created_at))/60000))} daqiqa oldin · <a href="${gm(o.lat,o.lng)}" target="_blank" rel="noopener">Joyni ko'rish</a></div></div><div style="width:100%">${tripTxt(T[i])}</div><button class="btn" onclick="accOrd('${o.id}')">Qabul qilish</button><button class="btn l" onclick="skipOrd('${o.id}')">O'tkazib yuborish</button></div>`).join('')||'<p class="sm">Yangi buyurtma yo\'q. Kutilmoqda...</p>'}
   else h='<p class="sm">Buyurtma olish uchun "Ishdaman" ni yoqing.</p>';
   if(tok!=drvTok)return;if(dl._h!==h){dl.innerHTML=h;dl._h=h}drvT=setTimeout(drvPoll,5000)}
 async function accOrd(id){const {error}=await sb.rpc('accept_taxi_order',{p_id:id});if(error)toast(error.message);else dTab='q';renderCab()}
 function skipOrd(id){skipped.add(id);drvPoll()}
-async function doneOrd(id){await sb.rpc('complete_taxi_order',{p_id:id});drvPoll()}
+async function doneOrd(id){if(!confirm('Safar yakunlansinmi?'))return;const p=await gp();if(p&&mOn==id)await sb.rpc('taxi_trip_track',{p_order:String(id),p_lat:p[0],p_lng:p[1]});
+  const r=await sb.rpc('taxi_trip_end',{p_order:String(id)}),t=(await sb.rpc('taxi_trip_driver',{p_order:String(id)})).data;
+  const c=await sb.rpc('complete_taxi_order',{p_id:id});if(r.error||c.error)return toast('Yakunlanmadi. Qayta urining');meterOff();if(t&&t.started)alert(sumTxt(t));drvPoll()}
 let recov=false;
 function pwf(id,ph){return `<div class="pwb"><input id="${id}" type="password" placeholder="${ph}"><button type="button" class="eye" onclick="eye('${id}')" aria-label="Parolni ko'rsatish yoki yashirish"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div>`}
 function eye(id){const i=$(id);i.type=i.type=='password'?'text':'password'}
@@ -346,8 +369,8 @@ function pickLoc(lat,lng,cb){closeSheet();lpCb=cb;$('lp').classList.add('on');
   lpMap.setView(has?[lat,lng]:[40.326658,71.323379],has?18:16);lpTiles(tk0);
   setTimeout(()=>lpMap.invalidateSize(),60)}
 function lpGo(){navigator.geolocation.getCurrentPosition(p=>lpMap.setView([p.coords.latitude,p.coords.longitude],18),()=>toast('Joylashuvga ruxsat bering'),{enableHighAccuracy:true,timeout:15000})}
-function lpOk(){const c=lpMap.getCenter(),f=lpCb;lpCb=null;$('lp').classList.remove('on');if(f)f(+c.lat.toFixed(6),+c.lng.toFixed(6))}
-function lpNo(){lpCb=null;$('lp').classList.remove('on')}
+function lpOk(){if($('lpt').dataset.o)$('lpt').innerHTML=$('lpt').dataset.o;const c=lpMap.getCenter(),f=lpCb;lpCb=null;$('lp').classList.remove('on');if(f)f(+c.lat.toFixed(6),+c.lng.toFixed(6))}
+function lpNo(){if($('lpt').dataset.o)$('lpt').innerHTML=$('lpt').dataset.o;lpCb=null;$('lp').classList.remove('on')}
 const emailBox=()=>`<h3>Pochta</h3><p class="sm">Hozirgi pochta: ${e(user.email)}</p><input id="ne" type="email" inputmode="email" placeholder="Yangi pochta"><input id="ne2" type="email" inputmode="email" placeholder="Yangi pochtani qayta kiriting"><button class="btn l" onclick="saveEmail()">Pochtani almashtirish</button>`;
 async function saveEmail(){const a=$('ne').value.trim().toLowerCase(),b=$('ne2').value.trim().toLowerCase();
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(a))return toast('Pochtani to\'g\'ri kiriting');
