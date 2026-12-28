@@ -96,6 +96,7 @@ h2{color:var(--g);margin:6px 0 8px}h3{color:var(--g);margin:16px 0 4px;font-size
 <div id="shop" class="ov"></div>
 <nav><i></i><button data-s="map" class="on" onclick="show('map')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 3 6.5v13L9 17l6 3 6-2.5v-13L15 7 9 4z"/><path d="M9 4v13M15 7v13"/></svg><span>Xarita</span></button><button data-s="srch" onclick="show('srch')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg><span>Qidiruv</span></button><button data-s="taxi" onclick="show('taxi')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12l2-5.5A2 2 0 0 1 6.9 5h10.2A2 2 0 0 1 19 6.5L21 12M3 12h18v5H3zM5.5 17v2M18.5 17v2"/><circle cx="7.5" cy="14.5" r=".7"/><circle cx="16.5" cy="14.5" r=".7"/></svg><span>Taksi</span></button><button data-s="cab" onclick="show('cab')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-6 8-6s8 2 8 6"/></svg><span>Kabinet</span></button></nav>
 <div id="toast"></div>
+<button id="bell" class="fab" onclick="bellOpen()" aria-label="Xabarlar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8M10 20a2 2 0 0 0 4 0"/></svg><span id="bn"></span></button>
 <button id="loc" class="fab" onclick="locate()" aria-label="Mening joyim"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg></button>
 <button id="lyr" class="fab" onclick="setTiles(tk0=='sat'?'std':'sat')" aria-label="Sun'iy yo'ldosh qatlami"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/></svg></button>
 <button id="tbtn" class="btn" onclick="tmOpen()">Taksi chaqirish</button>
@@ -213,7 +214,7 @@ async function redeem(){
   if(x.error)return toast(x.error.message);
   toast('Siz endi sotuvchisiz');renderCab();
 }
-async function out(){await sb.auth.signOut();recov=false;renderCab();setTimeout(()=>map.invalidateSize(),300)}
+async function out(){drvOn=false;try{localStorage.removeItem('kon')}catch(x){}await pushSet(false);await sb.auth.signOut();recov=false;nSet([]);renderCab();setTimeout(()=>map.invalidateSize(),300)}
 function getLoc(){pickLoc(ml,mg,(la,ln)=>{ml=la;mg=ln;$('ls').textContent='Joylashuv belgilandi'})}
 async function saveShop(){
   const name=$('sn').value.trim(),cat=$('sc').value;
@@ -254,7 +255,8 @@ function order(){const ph='+998'+$('tp').value;$('ob').disabled=true;
     $('tm').classList.remove('on');txPoll()},()=>{$('ob').disabled=false})}
 async function txPoll(){clearTimeout(pollT);if(mode!='taxi'&&!document.body.classList.contains('ord'))return;
   const {data}=await sb.rpc('taxi_status',{p_token:tk()}),o=data&&data[0],b=$('ts'),was=document.body.classList.contains('ord');
-  if(!o||!['new','accepted'].includes(o.status)){clearLive();b.style.display='none';b._h=null;document.body.classList.remove('ord');if(was)tripDone();if(was&&o&&o.status=='expired')toast('Haydovchi topilmadi. Qayta urinib ko\'ring');return}
+  if(o&&o.status=='accepted')nAdd('a'+(o.id||tk()+new Date().toDateString()),'Haydovchi buyurtmangizni qabul qildi');
+  if(!o||!['new','accepted'].includes(o.status)){if(was&&o&&o.status!='cancelled')nAdd('e'+(o.id||Date.now()),o.status=='expired'?'Haydovchi topilmadi':'Safar yakunlandi');clearLive();b.style.display='none';b._h=null;document.body.classList.remove('ord');if(was)tripDone();if(was&&o&&o.status=='expired')toast('Haydovchi topilmadi. Qayta urinib ko\'ring');return}
   document.body.classList.add('ord');b.style.display='block';
   let hh=(o.status=='new'?'<b>Haydovchi qidirilmoqda...</b><p class="sm">Buyurtmangiz haydovchilarga yuborildi.</p>':`<b>Haydovchi qabul qildi</b><p>${e(o.driver_name||'')} ${e(o.driver_car||'')}</p>${o.driver_phone?`<a class="btn g" href="tel:${e(o.driver_phone)}">Qo'ng'iroq qilish</a>`:''}`)+'<button class="btn l" onclick="cancelOrd()">Buyurtmani bekor qilish</button>';
   if(o.status=='accepted'){const t=await liveStep();if(t)hh=hh.replace('<button','<p class="sm"><b>'+t+'</b></p><button')}else clearLive();
@@ -305,7 +307,7 @@ function meterOff(){if(mW!=null)navigator.geolocation.clearWatch(mW);mW=null;mOn
 async function tripStart(id){const r=await sb.rpc('taxi_trip_start',{p_order:String(id)});if(r.error)return toast('Boshlanmadi. Qayta urining');meterOn(id);drvPoll()}
 async function loadTar(){const x=((await sb.rpc('taxi_get_tariff')).data||[])[0];if(x&&$('tb')){$('tb').value=x.base;$('tkm').value=x.per_km}}
 async function saveTar(){if($('tb').value===''||$('tkm').value==='')return toast('Ikkala narxni yozing');const r=await sb.rpc('taxi_set_tariff',{p_base:+$('tb').value,p_per_km:+$('tkm').value});toast(r.error?'Saqlanmadi':'Tarif saqlandi')}
-let isAdm=false,drvT=null,drvOn=false,seen=new Set(),skipped=new Set(),actx=null;
+let isAdm=false,drvT=null,drvOn=(()=>{try{return !!localStorage.getItem('kon')}catch(x){return false}})(),seen=new Set(),skipped=new Set(),actx=null;
 function beep(){try{const c=actx||(actx=new(window.AudioContext||window.webkitAudioContext)());const o=c.createOscillator();o.connect(c.destination);o.frequency.value=880;o.start();setTimeout(()=>o.stop(),300)}catch(x){}}
 function adminBox(){const o0=$('adm');if(o0)o0.remove();const d=document.createElement('div');d.id='adm';d.innerHTML=`<h3 style="margin-top:28px">Kod yaratish (admin)</h3><select id="ak"><option value="seller">Sotuvchi</option><option value="driver">Taksi</option></select><button class="btn g" onclick="genCode()">Yaratish</button><div id="ar"></div><div id="al"></div><h3>Do'konlar (admin)</h3><button class="btn l" onclick="admShops()">Do'konlar ro'yxati</button><div id="asl"></div><h3>Taksi tarifi (so'm)</h3><label>Boshlang'ich haq<input id="tb" type="number" inputmode="numeric"></label><label>1 km narxi<input id="tkm" type="number" inputmode="numeric"></label><button class="btn g" onclick="saveTar()">Saqlash</button>`;$('cab').appendChild(d);listCodes();loadTar()}
 async function genCode(){const {data,error}=await sb.rpc('create_invite_code',{p_kind:$('ak').value});if(error)return toast(error.message);
@@ -321,14 +323,28 @@ function renderDrv(c,pf){isDrv=true;drvPf=pf;let h='';
   setContent(c,h,'d'+dTab);stabSet(DRV,'drvTab',dTab);
   if(dTab=='o'||dTab=='q')drvPoll()}
 async function saveDrv(){const {error}=await sb.rpc('set_driver_info',{p_name:$('dn').value.trim(),p_phone:$('dp').value.trim(),p_car:$('dc').value.trim()});if(!error)Object.assign(drvPf,{driver_name:$('dn').value.trim(),driver_phone:$('dp').value.trim(),driver_car:$('dc').value.trim()});toast(error?error.message:'Saqlandi')}
-function togDrv(){drvOn=!drvOn;if(drvOn)beep();const b=$('dt');b.textContent=drvOn?'Ishdaman':'Dam olyapman';b.className='btn'+(drvOn?'':' l');drvPoll()}
+const VAPID='BDnjQWfUp-tma3GQkeaJCvxIu824QuXjMbL1lU7VTOaS2ERdDzywd8dDLO-sbuzoRdTZHJ-gPbXGnSzO5oqpsAs';
+async function pushSet(on){try{
+  if(!('serviceWorker' in navigator)||!('PushManager' in window)){if(on)toast('Bu telefonda yopiq paytda xabar kelmaydi');return}
+  let r=await navigator.serviceWorker.getRegistration('push/');
+  if(!on){const s=r&&await r.pushManager.getSubscription();if(s){await sb.from('push_subs').delete().eq('endpoint',s.endpoint);await s.unsubscribe()}return}
+  if(await Notification.requestPermission()!='granted'){toast('Xabarnomaga ruxsat berilmadi');return}
+  r=await navigator.serviceWorker.register('push-sw.js',{scope:'push/'});
+  for(let i=0;i<50&&!r.active;i++)await new Promise(f=>setTimeout(f,100));
+  const k=Uint8Array.from(atob(VAPID.replace(/-/g,'+').replace(/_/g,'/')+'='),c=>c.charCodeAt(0));
+  const s=await r.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:k});
+  if(!drvOn){await s.unsubscribe();return}
+  const {error}=await sb.from('push_subs').upsert({endpoint:s.endpoint,sub:s.toJSON()});
+  if(error)throw error
+}catch(x){if(on)toast('Xabarnoma yoqilmadi. Internetni tekshirib, qayta yoqing')}}
+function togDrv(){drvOn=!drvOn;try{localStorage.setItem('kon',drvOn?'1':'')}catch(x){}pushSet(drvOn);if(drvOn)beep();const b=$('dt');b.textContent=drvOn?'Ishdaman':'Dam olyapman';b.className='btn'+(drvOn?'':' l');drvPoll()}
 const gm=(la,ln)=>`https://www.google.com/maps?q=${la},${ln}`;
 let drvTok=0;
 async function drvPoll(){clearTimeout(drvT);const dl=$('dl'),tok=++drvTok;if(!dl||!$('cab').classList.contains('on'))return;let h='';
   if(dTab=='q'){const mine=(await sb.rpc('taxi_my_orders')).data||[];await drvLive(mine);const T=await trips(mine);mine.forEach((o,i)=>{if(T[i]&&T[i].started&&!T[i].ended)meterOn(o.id)});
     h=mine.map((o,i)=>`<div class="card" style="flex-wrap:wrap"><div><b>Qabul qilingan</b><div class="sm"><a href="https://www.google.com/maps/dir/?api=1&destination=${o.lat},${o.lng}" target="_blank" rel="noopener">Yo\'nalish (Google Maps)</a></div></div><a class="btn" href="tel:${e(o.phone)}">${e(o.phone)}</a><div style="width:100%">${tripTxt(T[i])}${T[i]&&T[i].dest_lat!=null?` · <a href="${gm(T[i].dest_lat,T[i].dest_lng)}" target="_blank" rel="noopener">Boradigan joy</a>`:''}</div>${T[i]&&T[i].started?'':`<button class="btn g" onclick="tripStart('${o.id}')">Safarni boshlash</button>`}<button class="btn l" onclick="doneOrd('${o.id}')">Yakunlash</button></div>`).join('')||'<p class="sm">Qabul qilingan buyurtma yo\'q.</p>'}
   else if(drvOn){const nw=((await sb.rpc('taxi_new_orders')).data||[]).filter(o=>!skipped.has(o.id));
-    if(nw.some(o=>!seen.has(o.id))){beep();navigator.vibrate&&navigator.vibrate(300)}nw.forEach(o=>seen.add(o.id));const T=await trips(nw);
+    if(nw.some(o=>!seen.has(o.id))){beep();navigator.vibrate&&navigator.vibrate(300)}nw.forEach(o=>{seen.add(o.id);nAdd('n'+o.id,'Yangi taksi buyurtmasi')});const T=await trips(nw);
     h=nw.map((o,i)=>`<div class="card" style="flex-wrap:wrap"><div><b>Yangi buyurtma</b><div class="sm">${Math.max(0,Math.round((Date.now()-new Date(o.created_at))/60000))} daqiqa oldin · <a href="${gm(o.lat,o.lng)}" target="_blank" rel="noopener">Joyni ko'rish</a></div></div><div style="width:100%">${tripTxt(T[i])}</div><button class="btn" onclick="accOrd('${o.id}')">Qabul qilish</button><button class="btn l" onclick="skipOrd('${o.id}')">O'tkazib yuborish</button></div>`).join('')||'<p class="sm">Yangi buyurtma yo\'q. Kutilmoqda...</p>'}
   else h='<p class="sm">Buyurtma olish uchun "Ishdaman" ni yoqing.</p>';
   if(tok!=drvTok)return;if(dl._h!==h){dl.innerHTML=h;dl._h=h}drvT=setTimeout(drvPoll,5000)}
@@ -478,6 +494,7 @@ async function renderSel(c){
   myShop=(await sb.from('shops').select('*').eq('owner_id',user.id).maybeSingle()).data;
   ml=myShop?.lat??null;mg=myShop?.lng??null;
   if(!myShop){wizRender();return}
+  if(myShop.hidden)nAdd('h'+myShop.id,'Do\'koningiz admin tomonidan to\'xtatildi');else nSet(nGet().filter(n=>n.k!='h'+myShop.id));
   const k=sTab;let h='';
   if(k=='p'){const ps=(await sb.from('products').select('*').eq('shop_id',myShop.id).order('created_at',{ascending:false})).data||[];
     PR={};ps.forEach(p=>PR[p.id]=p);
@@ -517,6 +534,14 @@ addEventListener('appinstalled',()=>{dip=null;showInst()});
 function showInst(){const x=$('inst');if(x)x.innerHTML=dip?'<button class="btn g" style="margin-bottom:10px" onclick="doInst()">Ilovani o\'rnatish</button>':''}
 async function doInst(){if(!dip)return;dip.prompt();await dip.userChoice;dip=null;showInst()}
 if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+function nGet(){try{return JSON.parse(localStorage.getItem('knt'))||window._nt||[]}catch(x){return window._nt||[]}}
+function nSet(a){window._nt=a;try{localStorage.setItem('knt',JSON.stringify(a))}catch(x){}nDraw()}
+function nAdd(key,text){const a=nGet();if(a.some(n=>n.k==key))return;a.unshift({k:key,x:text,t:Date.now(),r:0});nSet(a.slice(0,30));navigator.vibrate&&navigator.vibrate(150)}
+function nDraw(){const b=document.getElementById('bn');if(!b)return;const c=nGet().filter(n=>!n.r).length;b.style.display=c?'block':'none';b.textContent=c>9?'9+':c}
+function bellOpen(){const a=nGet(),p=v=>String(v).padStart(2,'0'),f=t=>{const d=new Date(t);return p(d.getDate())+'.'+p(d.getMonth()+1)+' '+p(d.getHours())+':'+p(d.getMinutes())};
+sheet('<h3>Xabarlar</h3>'+(a.map(n=>`<div class="nt${n.r?'':' new'}">${n.x}<div class="sm">${f(n.t)}</div></div>`).join('')||'<p class="sm">Hozircha xabar yo\'q. Taksi va do\'koningiz haqidagi xabarlar shu yerda chiqadi.</p>')+'<button class="btn" onclick="closeSheet()">Yopish</button>');
+a.forEach(n=>n.r=1);nSet(a)}
+nDraw();
 async function boot(){const {data:{session}}=await sb.auth.getSession();if(!session)return;
   const r=await sb.from('profiles').select('role').eq('id',session.user.id).maybeSingle(),ro=r.data&&r.data.role;
   if(ro=='seller'||ro=='driver'){document.body.classList.add('rm');show('cab')}}
@@ -546,7 +571,8 @@ loadData();boot();navI();
 .mo{position:fixed;inset:0;z-index:1500;background:#f7f1e1;overflow-y:auto;padding:12px 12px calc(90px + env(safe-area-inset-bottom))}
 .mo .pc.sel{outline:3px solid #1f5c2e}.mo .foot{position:fixed;left:0;right:0;bottom:0;display:flex;gap:8px;padding:10px 12px calc(12px + env(safe-area-inset-bottom));background:#f7f1e1;border-top:1px solid #0002;z-index:2}.mo .foot button{flex:1;margin:0}.mo .foot .btn.l{background:#fff;border:1px solid #0003}
 #pick{position:fixed;inset:0;z-index:2500;background:#0008;display:flex;align-items:flex-end}#pick div{background:#fff;width:100%;padding:14px;border-radius:16px 16px 0 0}#pick button{display:block;width:100%;margin:6px 0}
-#toast{z-index:3000!important}#lp{display:none;position:fixed;inset:0;z-index:2600;background:#0d0d12}#lp.on{display:block}#lpm{position:absolute;inset:0}#lpp{position:absolute;left:50%;top:50%;transform:translate(-50%,-100%);z-index:1000;pointer-events:none;filter:drop-shadow(0 3px 3px #0005)}#lpd{position:absolute;left:50%;top:50%;width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;background:#0006;z-index:999;pointer-events:none}#lpt{position:absolute;left:12px;right:12px;top:calc(12px + env(safe-area-inset-top,0px));z-index:1001;background:var(--c);border-radius:14px;padding:10px 14px;box-shadow:0 2px 8px #0004;font-size:14px}#lpb{position:absolute;left:0;right:0;bottom:0;z-index:1001;display:flex;gap:8px;padding:10px 12px calc(12px + env(safe-area-inset-bottom,0px));background:var(--c);border-top:1px solid #0002}#lpb .btn{flex:1;margin:0;text-align:center}#lpg,#lpl{position:absolute;right:12px;z-index:1001}#lpg{bottom:calc(84px + env(safe-area-inset-bottom,0px))}#lpl{bottom:calc(138px + env(safe-area-inset-bottom,0px))}</style><script>
+#toast{z-index:3000!important}#lp{display:none;position:fixed;inset:0;z-index:2600;background:#0d0d12}#lp.on{display:block}#lpm{position:absolute;inset:0}#lpp{position:absolute;left:50%;top:50%;transform:translate(-50%,-100%);z-index:1000;pointer-events:none;filter:drop-shadow(0 3px 3px #0005)}#lpd{position:absolute;left:50%;top:50%;width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;background:#0006;z-index:999;pointer-events:none}#lpt{position:absolute;left:12px;right:12px;top:calc(12px + env(safe-area-inset-top,0px));z-index:1001;background:var(--c);border-radius:14px;padding:10px 14px;box-shadow:0 2px 8px #0004;font-size:14px}#lpb{position:absolute;left:0;right:0;bottom:0;z-index:1001;display:flex;gap:8px;padding:10px 12px calc(12px + env(safe-area-inset-bottom,0px));background:var(--c);border-top:1px solid #0002}#lpb .btn{flex:1;margin:0;text-align:center}#lpg,#lpl{position:absolute;right:12px;z-index:1001}#lpg{bottom:calc(84px + env(safe-area-inset-bottom,0px))}#lpl{bottom:calc(138px + env(safe-area-inset-bottom,0px))}#bell{position:absolute;top:10px;right:10px;z-index:8;display:flex;align-items:center;justify-content:center}#bell svg{width:23px;height:23px}#bn{position:absolute;top:-3px;right:-3px;min-width:19px;height:19px;border-radius:10px;background:var(--o);color:#fff;font-size:11px;font-weight:700;line-height:19px;padding:0 4px;display:none}.top{right:64px!important}.rm #bell{z-index:11}.rm #cab{padding-top:64px}.nt{padding:10px 0;border-bottom:1px solid #0001}.nt.new{font-weight:700}
+</style><script>
 const COLB='<button type="button" class="colb" onclick="togCol()" aria-label="Ustunlar sonini almashtirish"><svg class="i2" width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="3" width="5" height="5" rx="1.2"/><rect x="3" y="9.5" width="5" height="5" rx="1.2"/><rect x="3" y="16" width="5" height="5" rx="1.2"/><rect x="9.5" y="3" width="5" height="5" rx="1.2"/><rect x="9.5" y="9.5" width="5" height="5" rx="1.2"/><rect x="9.5" y="16" width="5" height="5" rx="1.2"/><rect x="16" y="3" width="5" height="5" rx="1.2"/><rect x="16" y="9.5" width="5" height="5" rx="1.2"/><rect x="16" y="16" width="5" height="5" rx="1.2"/></svg><svg class="i3" width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg></button>';
 function togCol(){const t=document.body.classList.toggle('c3');try{localStorage.setItem('kc',t?3:2)}catch(x){}}
 try{if(localStorage.getItem('kc')=='3')document.body.classList.add('c3')}catch(x){}
