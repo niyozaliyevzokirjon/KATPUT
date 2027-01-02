@@ -92,11 +92,26 @@ h2{color:var(--g);margin:6px 0 8px}h3{color:var(--g);margin:16px 0 4px;font-size
 #tm>div{transform:translateY(100%);transition:transform .25s ease-in}#tm.on>div{transform:none;animation:shUp .34s cubic-bezier(.22,1,.36,1)}@keyframes shUp{from{transform:translateY(100%)}}
 button,.btn{-webkit-tap-highlight-color:transparent}.btn,#dt,#bell,.fab{transition:scale .14s ease,background-color .2s,opacity .2s}.btn:active,#dt:active,.fab:active{scale:.96}
 .leaflet-marker-icon.car{transition:transform 1.2s linear}.leaflet-zoom-anim .leaflet-marker-icon.car{transition:transform .25s cubic-bezier(0,0,.25,1)}
+
+.top{flex-wrap:wrap}#chips{display:flex;gap:8px;width:100%;overflow-x:auto;padding:1px 2px 6px;scrollbar-width:none}#chips::-webkit-scrollbar{display:none}
+#chips button{flex:none;border:0;border-radius:18px;padding:8px 16px;background:var(--c);color:var(--t);font:inherit;font-size:14px;box-shadow:0 2px 6px #0003}#chips button.on{background:var(--g);color:#fff}
+.ab #bk{top:112px}
+#loc,#lyr{left:auto;right:12px}#loc{bottom:calc(var(--nb) + 24px)}#lyr{bottom:calc(var(--nb) + 80px)}.tx #loc{bottom:calc(var(--nb) + 108px)}.tx #lyr{bottom:calc(var(--nb) + 164px)}
+#tbtn{left:12px;right:12px;transform:none;bottom:calc(var(--nb) + 24px);margin:0;align-items:center;gap:14px;padding:12px 16px;border-radius:20px;text-align:left}.tx #tbtn{display:flex}
+#tbtn .ic{width:48px;height:48px;border-radius:14px;background:#ffffff2e;display:flex;align-items:center;justify-content:center;flex:none}#tbtn span:nth-child(2){flex:1;font-size:17px}#tbtn small{display:block;font-size:13px;font-weight:400}
+.grab{width:40px;height:4px;border-radius:2px;background:#0002;margin:-8px auto 10px}
+.wide{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin:10px 0 0;padding:15px;border-radius:14px}
+#tm .ph9{border-radius:14px;padding:2px 16px}#est:empty{display:none}#est{margin-top:8px}
+input:-webkit-autofill{-webkit-box-shadow:0 0 0 40px #fff inset}
+.lg{background:#fff;border-radius:18px;padding:14px;margin-top:12px;box-shadow:0 1px 6px #0002}.lg label{display:block;font-size:13px;font-weight:600;color:var(--m);margin-top:6px}.lg input{border-radius:12px;padding:13px}
+.sbox{position:relative}.sbox svg{position:absolute;left:14px;top:50%;margin-top:-10px;color:var(--m)}.sbox input{padding:14px 14px 14px 44px;border-radius:16px}
+.shd{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:10px}.shd button{border:0;background:none;color:var(--g);font:inherit;font-weight:600;padding:8px 0}
+#res>.card::after{content:'\203A';font-size:26px;color:var(--m)}#res>.card .bg::before{content:'\25CF';font-size:8px;margin-right:5px;vertical-align:1px}
 </style></head><body>
 <div id="zsp" role="img" aria-label="Zokki, Affordable convenience"><div class="zw"><svg width="130" height="130" viewBox="0 0 64 64"><defs><clipPath id="zpc"><polygon points="32,3 58,18 58,46 32,61 6,46 6,18"/></clipPath></defs><path class="zh" d="M32 3 L58 18 L58 46 L32 61"/><path class="zh" d="M32 3 L6 18 L6 46 L32 61"/><path class="zz" d="M22.24 43Q21.96 43 21.96 42.47Q21.96 41.94 22.21 41.66L36.8 22.79Q36.86 22.72 36.86 22.6Q36.86 22.48 36.55 22.48H27.08Q25.78 22.48 24.97 23.37Q24.69 23.67 24.56 24.05Q24.42 24.43 24.25 25.35Q24.07 26.27 24 26.34Q23.94 26.41 23.71 26.41Q23.49 26.41 23.43 26.32L23.66 21.53Q23.66 21 24.02 21H40.96Q41.21 21 41.21 21.5Q41.21 22 41.01 22.3L26.98 40.44Q26.94 40.52 26.8 40.71Q26.67 40.89 26.67 41.02Q26.67 41.44 27.39 41.44H38.39Q39.14 41.44 39.9 40.81Q40.67 40.18 41 39.11Q41.34 38.05 41.46 36.56Q41.51 36.32 41.78 36.32Q42.04 36.32 42.04 36.51V37.24L41.71 42.08Q41.7 42.25 41.7 42.41Q41.7 43 41.26 43Z"/><g clip-path="url(#zpc)"><g class="zs"><rect x="0" y="-4" width="9" height="72" fill="#ffffff" opacity=".22" transform="skewX(-20)"/></g></g></svg><svg class="zt" viewBox="0 0 72.59 9.8"><path class="zl" d="M0.66 9.8V9.3L7.64 0.37L7.71 0.64H0.74V0H8.4V0.5L1.42 9.43L1.35 9.16H8.55V9.8Z"/><path class="zl" d="M21.91 9.87Q20.82 9.87 19.88 9.5Q18.95 9.12 18.26 8.45Q17.57 7.77 17.19 6.87Q16.81 5.97 16.81 4.9Q16.81 3.83 17.19 2.93Q17.57 2.03 18.26 1.35Q18.95 0.68 19.88 0.3Q20.81 -0.07 21.91 -0.07Q23.01 -0.07 23.94 0.3Q24.86 0.67 25.55 1.35Q26.24 2.02 26.62 2.92Q27.01 3.83 27.01 4.9Q27.01 5.97 26.62 6.88Q26.24 7.78 25.55 8.45Q24.86 9.13 23.94 9.5Q23.01 9.87 21.91 9.87ZM21.91 9.22Q22.84 9.22 23.64 8.89Q24.44 8.57 25.03 7.98Q25.62 7.4 25.95 6.61Q26.28 5.83 26.28 4.9Q26.28 3.97 25.95 3.19Q25.63 2.4 25.03 1.82Q24.44 1.23 23.64 0.91Q22.84 0.58 21.91 0.58Q20.98 0.58 20.18 0.91Q19.38 1.23 18.78 1.82Q18.19 2.4 17.86 3.19Q17.53 3.97 17.53 4.9Q17.53 5.83 17.86 6.61Q18.19 7.39 18.78 7.98Q19.38 8.57 20.18 8.89Q20.98 9.22 21.91 9.22Z"/><path class="zl" d="M37.1 7.32 37.08 6.42 43.32 0H44.18L39.82 4.53L39.41 4.96ZM36.48 9.8V0H37.2V9.8ZM43.61 9.8 39.2 4.76 39.69 4.24 44.48 9.8Z"/><path class="zl" d="M53.95 7.32 53.92 6.42 60.16 0H61.02L56.66 4.53L56.25 4.96ZM53.33 9.8V0H54.04V9.8ZM60.45 9.8 56.04 4.76 56.54 4.24 61.32 9.8Z"/><path class="zl" d="M70.17 9.8V0H70.89V9.8Z"/></svg><div class="zq">Affordable convenience</div></div></div><script>(function(){var e=document.getElementById("zsp");if(!e)return;var d=false;function k(){if(d)return;d=true;e.classList.add("out");setTimeout(function(){if(e.parentNode)e.parentNode.removeChild(e)},400)}try{if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches){e.parentNode.removeChild(e);return}}catch(x){}e.addEventListener("click",k);setTimeout(k,3700)})()</script>
 
 <div id="map"></div>
-<div class="top"><button class="fab" onclick="drawer(1)" aria-label="Kataloglar">&#9776;</button><button class="cap" onclick="show('srch')">Mahsulot yoki do'kon qidirish</button></div>
+<div class="top"><button class="fab" onclick="drawer(1)" aria-label="Kataloglar">&#9776;</button><button class="cap" onclick="show('srch')">Mahsulot yoki do'kon qidirish</button><div id="chips"></div></div>
 <div id="scrim" onclick="drawer(0)"></div>
 <div id="drawer"></div>
 <div id="srch" class="ov"></div>
@@ -108,7 +123,7 @@ button,.btn{-webkit-tap-highlight-color:transparent}.btn,#dt,#bell,.fab{transiti
 <button id="bell" class="fab" onclick="bellOpen()" aria-label="Xabarlar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8M10 20a2 2 0 0 0 4 0"/></svg><span id="bn"></span></button>
 <button id="loc" class="fab" onclick="locate()" aria-label="Mening joyim"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg></button>
 <button id="lyr" class="fab" onclick="setTiles(tk0=='sat'?'std':'sat')" aria-label="Sun'iy yo'ldosh qatlami"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/></svg></button>
-<button id="tbtn" class="btn" onclick="tmOpen()">Taksi chaqirish</button>
+<button id="tbtn" class="btn" onclick="tmOpen()"><span class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12l2-5.5A2 2 0 0 1 6.9 5h10.2A2 2 0 0 1 19 6.5L21 12M3 12h18v5H3zM5.5 17v2M18.5 17v2"/></svg></span><span>Taksi chaqirish<small>Turgan joyingizdan olib ketamiz</small></span><span aria-hidden="true">&#8250;</span></button>
 <div id="ts"></div>
 <div id="tm"></div>
 <div id="lp"><div id="lpm"></div><div id="lpd"></div><svg id="lpp" width="40" height="52" viewBox="0 0 40 52"><path d="M20 51C20 51 3 31 3 19a17 17 0 0 1 34 0c0 12-17 32-17 32z" fill="#E8590C" stroke="#fff" stroke-width="3"/><circle cx="20" cy="19" r="6.5" fill="#fff"/></svg><div id="lpt">Xaritani suring: pin do'koningiz turgan joyga kelsin</div><button id="lpl" class="fab" onclick="lpTiles(lpK=='sat'?'std':'sat')" aria-label="Sun'iy yo'ldosh qatlami"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/></svg></button><button id="lpg" class="fab" onclick="lpGo()" aria-label="Mening joyim"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg></button><div id="lpb"><button class="btn l" onclick="lpNo()">Bekor qilish</button><button class="btn g" onclick="lpOk()">Tasdiqlash</button></div></div>
@@ -151,9 +166,11 @@ async function loadData(){
   renderDrawer();drawMarkers();
 }
 function renderDrawer(){
+  renderChips();
   const grp=(k,t)=>`<h3>${t}</h3>`+cats.filter(c=>c.kind==k).map(c=>`<div class="cat ${catF==c.id?'on':''}" onclick="setCat(${c.id})">${e(c.name)}</div>`).join('');
   $('drawer').innerHTML=`<img src="logo.png" width="56" style="border-radius:12px"><div class="cat ${catF?'':'on'}" style="margin-top:10px" onclick="setCat(null)">Hammasi</div>`+grp('shop',"Do'konlar")+grp('service','Xizmatlar')+'<p style="margin-top:18px"><a href="#" onclick="aboutSheet();return false" style="color:var(--g)">Ilova haqida</a></p>';
 }
+function renderChips(){$('chips').innerHTML=[{id:null,name:'Hammasi'},...cats].map(c=>`<button class="${catF==c.id?'on':''}" onclick="setCat(${c.id})">${e(c.name)}</button>`).join('')}
 function setCat(id){catF=id;renderDrawer();drawMarkers();drawer(0);show('map')}
 function drawMarkers(){
   markers.forEach(m=>m.remove());
@@ -163,13 +180,16 @@ function drawMarkers(){
 function shopCard(s){return `<div class="card" onclick="openShop('${s.id}')">${s.photo_url?`<img loading="lazy" src="${e(s.photo_url)}" alt="">`:'<div class="ph"></div>'}<div><b>${e(s.name)}</b><div class="sm">${e(s.categories?.name||'')}${s.hours?' · '+e(s.hours):''}</div><div>${ob(s.hours)}</div></div></div>`}
 
 function renderSrch(){
-  $('srch').innerHTML=`<h2>Qidiruv</h2><input id="q" placeholder="Masalan: non, un, yog'" oninput="doSearch()"><div id="res"></div>`;
+  $('srch').innerHTML=`<div class="sbox"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg><input id="q" placeholder="Masalan: non, un, yog'" oninput="doSearch()"></div><div class="shd" id="shd"><b>${e(cats.find(c=>c.id==catF)?.name||"Barcha do'konlar")}</b><button onclick="nearest()">${nearP?'Oddiy tartib':"Yaqinini ko'rsat"}</button></div><div id="res"></div>`;
   doSearch();
 }
-let tm;
+let tm,nearP=null;
+async function nearest(){if(nearP)nearP=null;else{nearP=await gp();if(!nearP)return toast('Joylashuvga ruxsat bering')}renderSrch()}
+function byNear(a){if(!nearP)return a;const d=s=>s.lat==null?1e9:hav(nearP[0],nearP[1],s.lat,s.lng);return [...a].sort((x,y)=>d(x)-d(y))}
 function doSearch(){clearTimeout(tm);tm=setTimeout(async()=>{
   const q=$('q').value.trim(),r=$('res');
-  if(!q){r.innerHTML=shops.filter(s=>!catF||s.category_id==catF).map(shopCard).join('')||'<p class="sm">Hozircha do\'konlar yo\'q.</p>';return}
+  $('shd').style.display=q?'none':'flex';
+  if(!q){r.innerHTML=byNear(shops.filter(s=>!catF||s.category_id==catF)).map(shopCard).join('')||'<p class="sm">Hozircha do\'konlar yo\'q.</p>';return}
   const {data,error}=await sb.from('products').select('*,shops(id,name)').ilike('name','%'+q+'%').order('price').limit(40);
   if(error){r.innerHTML='<p class="sm">Qidirishda xato. Qayta urining.</p>';return}
   r.innerHTML=(data&&data.length?COLB:'')+'<div class="pg">'+(data||[]).map(p=>`<div class="card" onclick="openShop('${p.shops.id}')">${p.photo_url?`<img loading="lazy" src="${e(p.photo_url)}" alt="">`:'<div class="ph"></div>'}<div><b>${e(p.name)}</b><div class="pr">${money(p.price)} / ${e(p.unit||'dona')}</div><div class="sm">${e(p.shops.name)}${p.in_stock?'':' · tugagan'}</div><div>${bd(p)}</div></div></div>`).join('')+'</div>'+(data&&data.length?'':'<p class="sm">Hech narsa topilmadi.</p>');
@@ -199,9 +219,9 @@ async function renderCab0(){
   const c=$('cab');
   if(recov){c.innerHTML=`<h2>Yangi parol</h2><p class="sm">Yangi parolingizni kiriting (kamida 6 belgi).</p>${pwf('np','Yangi parol')}<button class="btn g" onclick="savePw()">Saqlash</button>`;return}
   user=(await sb.auth.getSession()).data.session?.user||null;
-  if(!user){c.innerHTML=`<div id="inst"></div><img src="logo.png" width="90" style="border-radius:16px"><h2>Sotuvchi kabineti</h2><p class="sm">Xaridorlar kirmasdan ko'radi. Sotuvchi bo'lish uchun ro'yxatdan o'ting va kodingizni kiriting.</p>
-  <input id="em" type="email" placeholder="Email">${pwf('pw','Parol (kamida 6 belgi)')}<input id="cd" placeholder="Sotuvchi kodi (ixtiyoriy)">
-  <button class="btn" onclick="auth(0)">Kirish</button><button class="btn g" onclick="auth(1)">Ro'yxatdan o'tish</button><p style="margin-top:12px"><a href="#" onclick="forgot();return false" style="color:var(--g)">Parolni unutdingizmi?</a></p><p style="margin-top:14px"><a href="#" onclick="aboutSheet();return false" style="color:var(--g)">Ilova haqida va maxfiylik</a></p>`;return}
+  if(!user){c.innerHTML=`<div id="inst"></div><img src="logo.png" width="72" style="border-radius:14px"><h2>Sotuvchi kabineti</h2><p class="sm">Xaridorlar kirmasdan ko'radi. Sotuvchi yoki haydovchi bo'lish uchun ro'yxatdan o'ting va kodingizni kiriting.</p>
+  <div class="lg"><label for="em">Email</label><input id="em" type="email" placeholder="email@misol.uz"><label for="pw">Parol</label>${pwf('pw','Kamida 6 belgi')}<label for="cd">Sotuvchi yoki haydovchi kodi (ixtiyoriy)</label><input id="cd" placeholder="S yoki T bilan boshlanadi"></div>
+  <button class="btn wide" onclick="auth(0)">Kirish</button><button class="btn g wide" onclick="auth(1)">Ro'yxatdan o'tish</button><p style="margin-top:12px"><a href="#" onclick="forgot();return false" style="color:var(--g)">Parolni unutdingizmi?</a></p><p style="margin-top:14px"><a href="#" onclick="aboutSheet();return false" style="color:var(--g)">Ilova haqida va maxfiylik</a></p>`;return}
   let r=await sb.from('profiles').select('role,is_admin,driver_name,driver_phone,driver_car').eq('id',user.id).maybeSingle();
   if(r.error)r=await sb.from('profiles').select('role').eq('id',user.id).maybeSingle();
   const pf=r.data||{},role=pf.role||'buyer';isAdm=!!pf.is_admin;
@@ -253,10 +273,10 @@ function tk(){try{let t=localStorage.getItem('kt');if(!t){t=crypto.randomUUID();
 function locate(cb,eb){navigator.geolocation.getCurrentPosition(p=>{const ll=[p.coords.latitude,p.coords.longitude];if(me)me.remove();
   me=L.layerGroup([L.circle(ll,{radius:p.coords.accuracy,color:'#1a73e8',weight:1,fillOpacity:.1}),L.circleMarker(ll,{radius:8,color:'#fff',weight:3,fillColor:'#1a73e8',fillOpacity:1})]).addTo(map);
   map.setView(ll,17);if(cb)cb(ll)},()=>{toast('Joylashuvga ruxsat bering');if(eb)eb()},{enableHighAccuracy:true,timeout:15000})}
-function tmOpen(){dest=null;$('tm').innerHTML=`<div><h2>Taksi chaqirish</h2><p class="sm">Haydovchi siz bilan bog'lanishi uchun telefon raqamingizni kiriting. Raqamingiz va joyingiz faqat buyurtmani qabul qilgan haydovchiga ko'rinadi.</p>
+function tmOpen(){dest=null;$('tm').innerHTML=`<div><div class="grab"></div><h2>Taksi chaqirish</h2><p class="sm">Haydovchi siz bilan bog'lanishi uchun telefon raqamingizni kiriting. Raqamingiz va joyingiz faqat buyurtmani qabul qilgan haydovchiga ko'rinadi.</p>
 <div class="ph9"><span>+998</span><input id="tp" type="tel" inputmode="numeric" maxlength="9" placeholder="90 123 45 67" oninput="this.value=this.value.replace(/\\D/g,'');$('ob').disabled=this.value.length!=9"></div>
-<button class="btn l" onclick="pickDest()">Boradigan joyni tanlash (ixtiyoriy)</button><p class="sm" id="est"></p>
-<button id="ob" class="btn" disabled onclick="order()">Buyurtma berish</button><button class="btn l" onclick="$('tm').classList.remove('on')">Bekor qilish</button></div>`;$('tm').classList.add('on')}
+<button class="btn l wide" onclick="pickDest()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span id="dl2">Boradigan joyni tanlash (ixtiyoriy)</span></button><p class="sm" id="est"></p>
+<button id="ob" class="btn wide" disabled onclick="order()">Buyurtma berish</button><button class="btn l wide" onclick="$('tm').classList.remove('on')">Bekor qilish</button></div>`;$('tm').classList.add('on')}
 function order(){const ph='+998'+$('tp').value;$('ob').disabled=true;
   locate(async ll=>{const {error}=await sb.rpc('create_taxi_order',{p_token:tk(),p_phone:ph,p_lat:ll[0],p_lng:ll[1]});
     if(error){toast(error.message);$('ob').disabled=false;return}
@@ -320,7 +340,8 @@ const trips=a=>Promise.all(a.map(async o=>(await sb.rpc('taxi_trip_driver',{p_or
 async function tripDone(){const t=(await sb.rpc('taxi_trip_client',{p_token:tk()})).data;if(t&&t.ended)alert(sumTxt(t))}
 function pickDest(){$('lpt').dataset.o=$('lpt').dataset.o||$('lpt').innerHTML;$('lpt').textContent='Boradigan joyni belgilang';
   pickLoc(dest&&dest[0],dest&&dest[1],async(a,b)=>{dest=[a,b];const p=await gp(),t=(await sb.rpc('taxi_get_tariff')).data,x=t&&t[0],el=$('est');if(!el)return;
-    if(!p||!x){el.textContent='Boradigan joy belgilandi';return}const km=hav(p[0],p[1],a,b)*1.3;
+    if($('dl2'))$('dl2').textContent='Boradigan joy: tanlandi \u2713';
+    if(!p||!x){el.textContent='';return}const km=hav(p[0],p[1],a,b)*1.3;
     el.textContent='Taxminan '+km.toFixed(1)+' km · '+som(Math.round((x.base+x.per_km*km)/100)*100)+'. Yakuniy narx taksometr bo\'yicha.'})}
 function meterOn(id){if(mOn==id)return;meterOff();mOn=id;
   mW=navigator.geolocation.watchPosition(p=>{const c=p.coords;if(c.accuracy>50||Date.now()-mAt<4000)return;mAt=Date.now();sb.rpc('taxi_trip_track',{p_order:String(id),p_lat:c.latitude,p_lng:c.longitude}).then(()=>{})},()=>toast('GPS ishlamayapti'),{enableHighAccuracy:true});lockOn()}
